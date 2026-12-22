@@ -21,3 +21,11 @@ Repeat for Android native, iOS native, Flutter Android, Flutter iOS, React Nativ
 ## On-screen results
 
 Check that passed rows show battery or charging state, firmware, steps, device details, record counts and the latest sample time when available. Oxygen is a percentage, heart rate is in bpm and temperature is in degrees Celsius. Sleep counts represent samples, not nights or scores. A new run clears previous values. JSON reports deliberately omit these readings.
+
+## Recording and playback
+
+- After granting consent, speak for five seconds and stop. Check the saved duration and listen for exactly one automatic replay of the new phrase. Verify the manual replay and stop controls.
+- Let a second recording reach its time limit. Confirm that the new clip plays once. Check that an empty recording never replays a previous clip.
+- Background the app during recording. Check for a saved partial clip without automatic playback. Do not attach recordings to the exported test report.
+
+If the recording light stays off and no audio arrives, use the recording recovery panel below the connection status. Recovery requires separate consent. It reads capabilities with `readHid` and uses `resetHold` to restart and reconnect the ring without erasing data, replacing the current touch mode with hold-to-record. Keep fingers off the touch surface until reconnection. Start a new recording manually to verify audio. If interrupted, check the connection and touch mode before retrying.

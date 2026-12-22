@@ -66,10 +66,34 @@ public final class FullRing {
         }
     }
 
+    private var recovering = false
+
     public func call(_ operation: String, _ json: String = "{}", reply: @escaping Reply) {
         precondition(Thread.isMainThread)
         guard ready && !closing && !["open","close","lifecycle"].contains(operation) else {
             reply("Client unavailable or reserved operation", nil); return
+        }
+        if operation == "recoverRecording" {
+            guard !recovering,
+                  let args = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+                  let consent = args["consent"] as? NSNumber,
+                  CFGetTypeID(consent) == CFBooleanGetTypeID(), consent.boolValue else {
+                reply("Recovery pending or missing consent", nil)
+                return
+            }
+            recovering = true
+            let finish: Reply = { [weak self] error, result in
+                self?.recovering = false
+                reply(error, result)
+            }
+            send("readHid", "{}") { [weak self] error, _ in
+                guard let self, error == nil else {
+                    finish(error ?? "Client unavailable", nil)
+                    return
+                }
+                self.call("resetHold", json, reply: finish)
+            }
+            return
         }
         // Ask from the foreground host before delegating to the headless engine.
         if operation == "prepare", CBManager.authorization == .notDetermined,

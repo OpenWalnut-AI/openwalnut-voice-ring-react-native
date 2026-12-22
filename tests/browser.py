@@ -6,7 +6,14 @@ html=Path('demos/react-native/lab.js').read_text()
 import json
 html=json.loads(html.removeprefix("export default ").rstrip(";"))
 stub="""<script>
-let attempts=0;
+let attempts=0,recoveries=0;
+const library=[],played=[];
+function audioState(){window.receive({type:'state',value:{...fakeState}})}
+function endVoice(id){
+  if(id)library.unshift({id,path:id+'.wav',durationMs:3100});
+  fakeState.recording=false;
+  audioState();audioState();
+}
 const fakeState={connected:false,steps:21,battery:87,firmware:'secret_version',details:{name:"IZ16",hardware:"HW-02",interval:300}};
 window.ReactNativeWebView={postMessage(raw){
 if(document.readyState!=='complete')return;
@@ -23,6 +30,16 @@ if(op==='scan'){
 }
 if(op==='connect' && args.id==='test-device')fakeState.connected=true;
 if(op==='reconnect')fakeState.connected=true;
+if(op==='recoverRecording'&&args.consent&&args.width>0&&args.height>0)recoveries++;
+if(op==='startVoiceRecording'){
+ if(!args.consent)throw Error('No consent');
+ fakeState.recording=true;audioState();
+}
+if(op==='stopVoiceRecording')endVoice('manual');
+if(op==='togglePlayback'){
+ played.push(args.id);
+ fakeState.playing=args.id+'.wav';audioState();
+}
 if(op==='measure'){
  const kind=args.kind;
  queueMicrotask(()=>window.receive({type:'vitals',value:{kind,completed:true,oxygen:98,heartRate:73,temperature:3658}}));
@@ -35,7 +52,7 @@ for(const text of ['87%','secret_version','21 步','HW-02','300 秒','1 个采�
 if(document.documentElement.scrollWidth>window.innerWidth)throw Error('overflow');const r=JSON.parse(args.report);
 if(r.rows.filter(x=>x.status==='passed').length===13&&!args.report.includes('secret_version')&&r.manual[0].status==='passed')parent.document.title='EXPORT_OK';
 }
-const data={syncHistory:[{timestamp:123}],sleep:[{at:123,asleep:true}],clips:[]};
+const data={syncHistory:[{timestamp:123}],sleep:[{at:123,asleep:true}],clips:library};
 queueMicrotask(()=>window.receive({id,value:data[op]??fakeState}));
 }};
 window.addEventListener('load',()=>setTimeout(async()=>{
@@ -62,6 +79,26 @@ if(!fakeState.connected||!saved.hidden)throw Error('Reconnect failed');
 document.getElementById('worn').checked=true;
 document.getElementById('run').click();
 await new Promise(done=>setTimeout(done,4150));
+library.push({id:'old',path:'old.wav'});
+const startVoice=async()=>{
+ document.getElementById('consent').checked=true;
+ document.querySelector('[data-op=startVoiceRecording]').click();await pause();
+ if(!fakeState.recording)throw Error('Not recording');
+};
+await startVoice();
+document.querySelector('[data-op=stop]').click();await pause();
+if(played.join()!=='manual'||!document.getElementById('voice').textContent.includes('3.1 秒'))throw Error('Manual stop');
+fakeState.playing=null;audioState();
+await startVoice();endVoice('timer');await pause();
+if(played.join()!=='manual,timer')throw Error('Automatic stop');
+fakeState.playing=null;audioState();
+await startVoice();endVoice(null);await pause();
+if(played.length!==2||!document.getElementById('voice').textContent.includes('未保存'))throw Error('Played old file');
+const recover=document.getElementById('recover');
+if(!recover.disabled||recoveries)throw Error('Unexpected recovery');
+document.getElementById('allowRecovery').click();
+recover.click();await pause();
+if(recoveries!==1||!recover.disabled||fakeState.recording||played.length!==2)throw Error('Manual recovery');
 setTimeout(()=>{
 document.querySelector('[data-op=find]').click();
 setTimeout(()=>{

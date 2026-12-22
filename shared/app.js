@@ -25,7 +25,100 @@ function event(type,accept,ms){
   promise.catch(()=>{});
   return {promise,cancel:()=>done(null,'CANCELLED')};
 }
-let savedId=null;
+// Only recordings started here need host playback. Hold shortcuts can play in the SDK.
+let capture=null,playing=null,clipLabel='';
+function voiceNote(text){$('voice').textContent=text}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&capture)capture.autoplay=false;
+});
+function voiceState(s){
+  if(typeof s.recording!=='boolean')return;
+  const wasPlaying=playing;
+  playing=s.playing||null;
+  if(playing)voiceNote(clipLabel+'正在播放');
+  else if(wasPlaying&&!s.recording)voiceNote(clipLabel+(/play/i.test(s.voiceMessage||'')?'播放失败，请重试':'播放已结束'));
+  if(!capture)return;
+  if(!s.connected)capture.autoplay=false;
+  if(s.recording){
+    capture.started=true;
+    if(!capture.stopping)voiceNote(s.hasAudio?'录音中 · 已收到音频':'录音中 · 等待戒指音频');
+  }else if(capture.started&&!capture.stopping&&!capture.finishing){
+    void finishRecording(capture,s);
+  }
+}
+async function finishRecording(session,state){
+  if(session!==capture||session.finishing)return;
+  session.finishing=true;
+  liveMode=null;
+  locks();
+  voiceNote('正在确认录音已保存…');
+  $('live').textContent='';
+  let saved=false;
+  try{
+    const clips=await call('clips');
+    const added=clips.filter(c=>c.id&&!session.previous.has(c.id));
+    if(added.length!==1){
+      voiceNote(!state.connected?'连接已断开，请检查最近录音':
+        added.length?'无法确定本次录音，未自动播放':
+        /could not save/i.test(state.voiceMessage||'')?'录音保存失败，请检查手机存储空间':'未收到有效音频，未保存或播放。若灯未亮，请到页面顶部「录音恢复」重启戒指');
+      return;
+    }
+    const clip=added[0];
+    saved=true;
+    const seconds=clip.durationMs>0?' · '+(clip.durationMs/1000).toFixed(1)+' 秒':'';
+    clipLabel=(/lost|interrupted/i.test(state.voiceMessage||'')?'已保存部分录音':'已保存')+seconds+' · ';
+    voiceNote(clipLabel+'可手动播放');
+    if(!session.autoplay||document.hidden||!connected||state.microphoneLive||state.recording)return;
+    const current=await call('state');
+    if(!session.autoplay||document.hidden||!current.connected||current.recording||current.microphoneLive)return;
+    if(current.playing||playing){
+      if(current.playing===clip.path)voiceNote(clipLabel+'正在播放');
+      return;
+    }
+    const result=await call('togglePlayback',{id:clip.id});
+    voiceState(result);
+    if(!result.playing&&/play/i.test(result.voiceMessage||''))voiceNote(clipLabel+'播放失败，可手动重试');
+  }catch{
+    voiceNote(saved?clipLabel+'无法自动播放，请手动重试':'无法确认保存结果，请检查最近录音');
+  }finally{
+    capture=null;
+    locks();
+  }
+}
+async function startRecording(){
+  recoveryMessage="";
+  const previous=new Set((await call('clips')).map(c=>c.id));
+  const session={previous,autoplay:!document.hidden};
+  capture=session;
+  clipLabel='';
+  $('consent').checked=false;
+  voiceNote('正在启动戒指录音…');
+  try{
+    const s=await call('startVoiceRecording',{consent:true});
+    if(capture!==session||session.finishing)return;
+    if(!s.recording){await finishRecording(session,s);return}
+    liveMode='startVoiceRecording';
+    lastCheck='录音与自动回放';
+    voiceState(s);
+    $('live').textContent='说话后点「停止并保存」，最长录制 60 秒。';
+  }catch(error){
+    capture=null;
+    voiceNote('录音启动失败');
+    throw error;
+  }
+}
+async function stopRecording(){
+  const session=capture;
+  if(!session)return;
+  session.stopping=true;
+  voiceNote('正在停止并保存…');
+  try{
+    const s=await call('stopVoiceRecording');
+    if(!s.recording)await finishRecording(session,s);
+    else voiceNote('麦克风仍在录音，请再次停止');
+  }finally{session.stopping=false}
+}
+let savedId=null,recoveryMessage="";
 function status(s){
   if(typeof s?.connected!=='boolean')return;
   connected=s.connected;
@@ -37,7 +130,7 @@ function status(s){
   $('info').textContent=connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+'   ·   固件 '+(s.firmware||'—'):'请将戒指放在手机附近';
   if(connected){scanning=false;discovery('');clearDevices()}
   if(!connected){lastCheck=null;waiter?.done(null,'DISCONNECTED');liveMode=null;}
-  if(liveMode==='startVoiceRecording'&&!s.recording){liveMode=null;$('live').textContent='录音已停止，请确认结果'}
+  voiceState(s);
   locks();
 }
 window.receive=m=>{
@@ -104,16 +197,24 @@ function locks(){
   for(const b of document.querySelectorAll('button'))b.disabled=busy;
   $('run').disabled=busy&&!runner.report().running||!!liveMode;
   $('export').disabled=busy||(!runner.report().ended&&!manual.length)||!!liveMode;
+  $('recover').disabled=busy||!connected||!!liveMode||!!playing||!!capture||!$('allowRecovery').checked;
+  $('recoveryNote').textContent=recoveryMessage||(!connected?'请先连接戒指':busy||liveMode||playing||capture?'请先结束当前操作':$('allowRecovery').checked?'请点击上方恢复按钮':'请先勾选上方重启授权');
   $('worn').disabled=busy;
   $('yes').disabled=$('no').disabled=busy||!lastCheck||!!liveMode;
-  for(const b of $('actions').children)b.disabled=busy||!connected||(liveMode?b.dataset.op!=='stop':b.dataset.op==='stop');
+  for(const b of $('actions').children){
+    const op=b.dataset.op;
+    if(op==='play')b.textContent=playing?'停止播放':'播放最近录音';
+    if(op==='stop')b.textContent=liveMode==='startVoiceRecording'?'停止并保存':'停止当前测试';
+    b.disabled=busy||(!connected&&op!=='play')||(liveMode?op!=='stop':op==='stop');
+  }
+  if(capture?.finishing)for(const b of document.querySelectorAll('button'))b.disabled=true;
   $('scan').disabled=busy||connected;
   $('reconnect').disabled=busy||connected||!savedId;
   $('saved').disabled=busy||connected;
   $('disconnect').disabled=busy||!connected;
 }
 async function action(fn){
-  if(busy)return;
+  if(busy||capture?.finishing)return;
   busy=true;locks();
   try{await fn()}catch(e){notice(e.message==='TIMEOUT'?'请求超时，请断开后重试':'操作失败，请检查权限、连接和设备状态');$('live').textContent='操作未完成'}
   finally{busy=false;locks()}
@@ -175,21 +276,43 @@ $('export').onclick=()=>action(async()=>{
   const report=JSON.stringify({...runner.report(),manual,exported:new Date().toISOString()},null,2);
   await call('export',{report});notice('已打开系统导出，请选择保存位置或分享对象');
 });
+$('allowRecovery').onchange=()=>{recoveryMessage='';locks()};
+function recoveryStatus(message){
+  recoveryMessage=message;
+  $('recoveryNote').textContent=message;
+  voiceNote(message);
+}
+$('recover').onclick=()=>action(async()=>{
+  if(!$('allowRecovery').checked||!connected||capture||liveMode||playing)return;
+  $('allowRecovery').checked=false;
+  $('consent').checked=false;
+  recoveryStatus('正在检查、重启并重连，请勿触碰戒指…');
+  try{
+    const size=n=>Math.round(n*window.devicePixelRatio);
+    const state=await call('recoverRecording',{consent:true,width:size(screen.width),height:size(screen.height)});
+    status(state);
+    recoveryStatus(state.connected?'已重连，请到下方交互测试授权并手动开始录音':'请重连戒指后再试');
+  }catch{
+    recoveryStatus('未确认恢复，请检查连接与触摸设置后重试');
+  }
+});
 const ends={startTouch:'stopTouch',startPinch:'stopPinch',startImu:'stopImu',startVoiceRecording:'stopVoiceRecording'};
 for(const [op,title] of [['startTouch','触摸手势'],['startPinch','捏合'],['startImu','姿态'],['startVoiceRecording','开始录音'],['stop','停止当前测试'],['play','播放最近录音'],['find','查找与震动'],['led','切换指示灯']]){
   const b=document.createElement('button');b.textContent=title;b.dataset.op=op;
   b.onclick=()=>action(async()=>{
     if(op==='startVoiceRecording'&&!$('consent').checked){$('live').textContent='请先勾选录音授权';return}
     if(op!=='stop'){lastCheck=null;$('live').textContent='正在调用…'}
+    if(op==='startVoiceRecording')return startRecording();
+    if(op==='stop'&&liveMode==='startVoiceRecording')return stopRecording();
     if(op==='play'){
-      const [clip]=await call('clips');if(!clip){$('live').textContent='暂无录音';return}
-      await call('togglePlayback',{id:clip.id});
+      const clips=await call('clips');
+      const clip=playing?clips.find(c=>c.path===playing):clips[0];if(!clip){$('live').textContent='暂无录音';return}
+      voiceState(await call('togglePlayback',{id:clip.id}));
     }else if(op==='stop'){await call(ends[liveMode]);liveMode=null;}
     else{
-      const args=op==='startPinch'?{action:'soundCue'}:op==='startVoiceRecording'?{consent:true}:op==='led'?{on:!(await call('state')).led}:{};
+      const args=op==='startPinch'?{action:'soundCue'}:op==='led'?{on:!(await call('state')).led}:{};
       await call(op,args);
       if(ends[op])liveMode=op;
-      if(op==='startVoiceRecording')$('consent').checked=false;
     }
     if(op!=='stop'&&connected)lastCheck=title;
     $('live').textContent=liveMode?title+' · 测试中，请操作戒指后停止':'请确认实际效果';

@@ -118,6 +118,7 @@ Use an empty object when no arguments are needed. Replace example IDs and dimens
 | `stopPinch` | `{"keepImu":false}` | State | Stop gesture detection. Set keepImu to true to retain motion updates. |
 | `readHid` | `{}` | State | Read supported modes and masks before changing settings. |
 | `setHid` | `{"gestures":false,"mode":1,"width":1080,"height":1920}` | State | Use display pixels. Touch mode 4 requires consent true. Android snapPlayback requires a supported snapMode. |
+| `recoverRecording` | `{"consent":true,"width":1080,"height":1920}` | State | Read touch capabilities, restart, reconnect and enable hold-to-record. Use display pixels. |
 | `resetHold` | `{"consent":true,"width":1080,"height":1920}` | State | Restart and reconnect the device to recover hold recording. Use display pixels. |
 | `pairSnap` | `{}` | State | Android only. Request system pairing. |
 | `snapSettings` | `{}` | State | Android only. Open system Bluetooth settings. |
@@ -142,3 +143,21 @@ All event messages contain type and value. Do not print raw events in production
 - HID modes 0–3 select short videos, camera, music and slides. Mode 4 selects touch audio or the air photo shortcut depending on gestures. 255 turns the selected category off. Respect the reported capability masks. The OS controls pairing and media key routing.
 
 Account configuration and WAV files are stored in application-private storage. Account hashing separates filenames and does not encrypt files. Never send paths, biometric data or audio to analytics. Close the session before account changes. This distribution does not include any cloud credentials or upload service.
+
+## Save and replay a voice memo
+
+The demo asks for consent for each recording. The SDK finalizes received audio in private application storage when the host calls `stopVoiceRecording` or recording ends automatically. No separate save command is required. The one-minute limit still applies.
+
+To reproduce the demo behavior in your host, snapshot the IDs from `clips` before starting. Wait for the stop reply or a transition from recording to idle. Compare the new clip list against the snapshot. Replay only a single newly saved ID with `togglePlayback` while the app is visible, the microphone is idle and playback has not already started. Deduplicate the stop reply and event. A second toggle would stop playback. The SDK can already play hold-triggered clips.
+
+If the session disconnects, moves to the background or receives no usable audio, the demo skips automatic playback. Check `voiceMessage` and the local clip list before retrying. Avoid logging clip paths or audio.
+
+If the recording light stays off and no audio arrives, use the recording recovery panel below the connection status. Recovery requires separate consent. It reads capabilities with `readHid` and uses `resetHold` to restart and reconnect the ring without erasing data, replacing the current touch mode with hold-to-record. Keep fingers off the touch surface until reconnection. Start a new recording manually to verify audio. If interrupted, check the connection and touch mode before retrying.
+
+### Recover a silent microphone
+
+Use the updated host adapter with a connected, idle ring. Ask for explicit permission to restart and replace the current touch mode. Use the actual screen dimensions in pixels. Do not start another operation or switch devices until the call returns. Recovery does not initiate a recording. Check the returned connection state, then verify a new recording separately.
+
+```ts
+await ring.call('recoverRecording', {consent: true, width: 1080, height: 1920});
+```

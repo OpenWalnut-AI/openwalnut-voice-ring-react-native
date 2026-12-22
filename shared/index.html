@@ -9,15 +9,21 @@
 #results .reading{grid-area:1/2;text-align:right;font-size:17px;font-variant-numeric:tabular-nums;color:#123f40;overflow-wrap:anywhere}
 #results small{grid-row:2;grid-column:1/-1;overflow-wrap:anywhere}
 #results .passed{padding:3px 7px;border-radius:7px;background:#e5f7f0}
-</style>
+#voice:not(:empty){background:#e5f7f0;color:#07534d;padding:12px;border-radius:12px;font-weight:600;font-size:14px}
+#recover{width:100%}#recoveryNote{margin-bottom:0;color:#07534d}</style>
 <header><h1>IZ16 <strong>Lab</strong></h1><small id="host"></small></header>
 <section id="hero"><header><div><small>设备连接</small><div id="state">等待连接</div><small id="info">请将戒指放在手机附近</small></div><div id="icon"></div></header>
 <div class="line"><button id="scan">扫描设备</button><button id="reconnect">重连</button><button id="disconnect">断开</button></div><div id="discovery" role="status" aria-live="polite"></div><button id="saved" hidden></button><div id="devices"></div></section>
+<section id="recovery"><b>录音恢复</b>
+<p>若录音灯不亮，请松开触摸面。恢复时戒指会重启并重连，保留数据，原触摸模式将改为长按录音。恢复期间请勿触碰戒指。</p>
+<label><input id="allowRecovery" type="checkbox"> 同意重启戒指并启用长按录音</label>
+<button class="main" id="recover">恢复录音功能</button><p id="recoveryNote" role="status"></p></section>
 <section><header><b>自动检测</b><small id="count">基础 10 项</small></header>
 <p>首次使用请先扫描并选择戒指。读数只在本页显示，导出报告不含读数。</p>
 <label><input type="checkbox" id="worn"> 已佩戴，增加心率、血氧、温度测试</label>
 <div class="line"><button class="main" id="run">一键测试</button><button id="export" disabled>导出报告</button></div>
 <div id="bar"><div id="fill" style="width:0"></div></div><p role=status id="notice">就绪</p><div id="results"></div></section>
-<section><b>交互测试</b><p>操作后核对实际效果，再标记结果。录音仅保存在本机。</p><label><input type="checkbox" id="consent"> 同意本次录音并保存到本机</label><div id="actions"></div><p id="live"></p>
+<section><b>交互测试</b><p>操作后核对实际效果，再标记结果。录音结束后自动保存在本机，前台自动回放一次。</p><label><input type="checkbox" id="consent"> 同意本次录音并保存到本机</label><div id="voice" role="status"></div><div id="actions"></div>
+<p id="live"></p>
 <div class="line"><button id="yes" disabled>确认通过</button><button id="no" disabled>标记失败</button></div><div id="manual"></div></section>
 <script>/*SUITE*/</script><script>/*APP*/</script></html>

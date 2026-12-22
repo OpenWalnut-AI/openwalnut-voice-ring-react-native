@@ -56,10 +56,34 @@ public final class FullRing implements ExclusiveAppComponent<Activity>, Lifecycl
         lifecycle.addObserver(this);
     }
 
+    private boolean recovering;
+
     public void call(String operation, String json, Reply reply) {
         if (!ready || closing || "open".equals(operation) || "close".equals(operation)
                 || "lifecycle".equals(operation)) {
             reply.complete("Client unavailable or reserved operation", null);
+            return;
+        }
+        if ("recoverRecording".equals(operation)) {
+            boolean consent;
+            try {
+                consent = Boolean.TRUE.equals(new JSONObject(json).opt("consent"));
+            } catch (org.json.JSONException e) {
+                consent = false;
+            }
+            if (recovering || !consent) {
+                reply.complete("Recovery pending or missing consent", null);
+                return;
+            }
+            recovering = true;
+            Reply finish = (error, result) -> {
+                recovering = false;
+                reply.complete(error, result);
+            };
+            call("readHid", "{}", (error, ignored) -> {
+                if (error != null) finish.complete(error, null);
+                else call("resetHold", json, finish);
+            });
             return;
         }
         channel.invokeMethod(operation, json, new Pending(reply));
