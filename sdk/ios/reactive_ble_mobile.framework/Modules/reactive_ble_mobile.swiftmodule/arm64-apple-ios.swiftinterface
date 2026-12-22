@@ -1,0 +1,40 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-4.2 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 4.2 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name reactive_ble_mobile
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import CoreBluetooth
+import CoreBluetooth/*.CBAdvertisementDataIsConnectable*/
+import CoreBluetooth/*.CBAdvertisementDataLocalNameKey*/
+import CoreBluetooth/*.CBAdvertisementDataManufacturerDataKey*/
+import CoreBluetooth/*.CBAdvertisementDataServiceDataKey*/
+import CoreBluetooth/*.CBAdvertisementDataServiceUUIDsKey*/
+import CoreBluetooth/*.CBCharacteristic*/
+import CoreBluetooth/*.CBManagerState*/
+import CoreBluetooth/*.CBPeripheralState*/
+import CoreBluetooth/*.CBService*/
+import CoreBluetooth/*.CBUUID*/
+import Foundation
+import Swift
+import SwiftProtobuf
+import SwiftProtobuf/*.BinaryEncodingError*/
+import SwiftProtobuf/*.Message*/
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@_exported import reactive_ble_mobile
+extension CoreBluetooth::CBCharacteristic {
+  public var instanceId: Swift::Int? {
+    get
+  }
+}
+extension CoreBluetooth::CBService {
+  public var instanceId: Swift::Int? {
+    get
+  }
+}
+@objc @_inheritsConvenienceInitializers public class SwiftReactiveBlePlugin : ObjectiveC::NSObject, Flutter::FlutterPlugin {
+  @objc public static func register(with registrar: any Flutter::FlutterPluginRegistrar)
+  @objc public func handle(_ call: Flutter::FlutterMethodCall, result completion: @escaping Flutter::FlutterResult)
+  @objc override dynamic public init()
+  @objc deinit
+}

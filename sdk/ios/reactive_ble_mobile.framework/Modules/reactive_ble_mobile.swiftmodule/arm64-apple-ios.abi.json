@@ -1,0 +1,1532 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "reactive_ble_mobile",
+    "printedName": "reactive_ble_mobile",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftProtobuf",
+        "printedName": "SwiftProtobuf",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftProtobuf",
+        "printedName": "SwiftProtobuf",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftProtobuf",
+        "printedName": "SwiftProtobuf",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftProtobuf",
+        "printedName": "SwiftProtobuf",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "SwiftProtobuf",
+        "printedName": "SwiftProtobuf",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "reactive_ble_mobile"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SwiftReactiveBlePlugin",
+        "printedName": "SwiftReactiveBlePlugin",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "register",
+            "printedName": "register(with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FlutterPluginRegistrar",
+                "printedName": "any Flutter.FlutterPluginRegistrar",
+                "usr": "c:objc(pl)FlutterPluginRegistrar"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@reactive_ble_mobile@objc(cs)SwiftReactiveBlePlugin(cm)registerWithRegistrar:",
+            "mangledName": "$s19reactive_ble_mobile22SwiftReactiveBlePluginC8register4withySo07FlutterG9Registrar_p_tFZ",
+            "moduleName": "reactive_ble_mobile",
+            "static": true,
+            "objc_name": "registerWithRegistrar:",
+            "declAttributes": [
+              "Final",
+              "ObjC",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "handle",
+            "printedName": "handle(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FlutterMethodCall",
+                "printedName": "Flutter.FlutterMethodCall",
+                "usr": "c:objc(cs)FlutterMethodCall"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Any?) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Any?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@reactive_ble_mobile@objc(cs)SwiftReactiveBlePlugin(im)handleMethodCall:result:",
+            "mangledName": "$s19reactive_ble_mobile22SwiftReactiveBlePluginC6handle_6resultySo17FlutterMethodCallC_yypSgctF",
+            "moduleName": "reactive_ble_mobile",
+            "objc_name": "handleMethodCall:result:",
+            "declAttributes": [
+              "ObjC",
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SwiftReactiveBlePlugin",
+                "printedName": "reactive_ble_mobile.SwiftReactiveBlePlugin",
+                "usr": "c:@M@reactive_ble_mobile@objc(cs)SwiftReactiveBlePlugin"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@reactive_ble_mobile@objc(cs)SwiftReactiveBlePlugin(im)init",
+            "mangledName": "$s19reactive_ble_mobile22SwiftReactiveBlePluginCACycfc",
+            "moduleName": "reactive_ble_mobile",
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@reactive_ble_mobile@objc(cs)SwiftReactiveBlePlugin",
+        "mangledName": "$s19reactive_ble_mobile22SwiftReactiveBlePluginC",
+        "moduleName": "reactive_ble_mobile",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "CBCharacteristic",
+        "printedName": "CBCharacteristic",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "instanceId",
+            "printedName": "instanceId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So16CBCharacteristicC19reactive_ble_mobileE10instanceIdSiSgvp",
+            "mangledName": "$sSo16CBCharacteristicC19reactive_ble_mobileE10instanceIdSiSgvp",
+            "moduleName": "reactive_ble_mobile",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So16CBCharacteristicC19reactive_ble_mobileE10instanceIdSiSgvg",
+                "mangledName": "$sSo16CBCharacteristicC19reactive_ble_mobileE10instanceIdSiSgvg",
+                "moduleName": "reactive_ble_mobile",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)CBCharacteristic",
+        "moduleName": "CoreBluetooth",
+        "isOpen": true,
+        "intro_iOS": "5.0",
+        "objc_name": "CBCharacteristic",
+        "declAttributes": [
+          "Available",
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)CBAttribute",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "CoreBluetooth.CBAttribute",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "CBService",
+        "printedName": "CBService",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "instanceId",
+            "printedName": "instanceId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So9CBServiceC19reactive_ble_mobileE10instanceIdSiSgvp",
+            "mangledName": "$sSo9CBServiceC19reactive_ble_mobileE10instanceIdSiSgvp",
+            "moduleName": "reactive_ble_mobile",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So9CBServiceC19reactive_ble_mobileE10instanceIdSiSgvg",
+                "mangledName": "$sSo9CBServiceC19reactive_ble_mobileE10instanceIdSiSgvg",
+                "moduleName": "reactive_ble_mobile",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)CBService",
+        "moduleName": "CoreBluetooth",
+        "isOpen": true,
+        "intro_iOS": "5.0",
+        "objc_name": "CBService",
+        "declAttributes": [
+          "Available",
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)CBAttribute",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "CoreBluetooth.CBAttribute",
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 1195,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 1223,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1271,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 2035,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 2107,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2131,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3670,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4125,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 12038,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 12403,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 13135,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 13516,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 16722,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 17425,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 18199,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 18915,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 18965,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "Array",
+      "offset": 19021,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 20220,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 20264,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 20311,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 20345,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "BooleanLiteral",
+      "offset": 20380,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 21190,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 21834,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "IntegerLiteral",
+      "offset": 22192,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 22508,
+      "length": 23,
+      "value": "\"ScanForDevicesRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 22598,
+      "length": 75,
+      "value": "\"\u0000\u0001serviceUuids\u0000\u0001scanMode\u0000\u0001requireLocationServicesEnabled\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 24461,
+      "length": 16,
+      "value": "\"DeviceScanInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 24544,
+      "length": 129,
+      "value": "\"\u0000\u0001id\u0000\u0001name\u0000\u0001failure\u0000\u0001serviceData\u0000\u0001rssi\u0000\u0001manufacturerData\u0000\u0001serviceUuids\u0000\u0001isConnectable\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 27927,
+      "length": 24,
+      "value": "\"ConnectToDeviceRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 28018,
+      "length": 81,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001servicesWithCharacteristicsToDiscover\u0000\u0001timeoutInMs\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 30187,
+      "length": 12,
+      "value": "\"DeviceInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 30266,
+      "length": 49,
+      "value": "\"\u0000\u0001id\u0000\u0001connectionState\u0000\u0001failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 32266,
+      "length": 29,
+      "value": "\"DisconnectFromDeviceRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 32362,
+      "length": 19,
+      "value": "\"\u0000\u0001deviceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 33556,
+      "length": 23,
+      "value": "\"ClearGattCacheRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 33646,
+      "length": 19,
+      "value": "\"\u0000\u0001deviceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 34825,
+      "length": 20,
+      "value": "\"ClearGattCacheInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 34912,
+      "length": 18,
+      "value": "\"\u0000\u0001failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 36388,
+      "length": 29,
+      "value": "\"NotifyCharacteristicRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 36484,
+      "length": 25,
+      "value": "\"\u0000\u0001characteristic\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 38019,
+      "length": 35,
+      "value": "\"NotifyNoMoreCharacteristicRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 38121,
+      "length": 25,
+      "value": "\"\u0000\u0001characteristic\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 39660,
+      "length": 27,
+      "value": "\"ReadCharacteristicRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 39754,
+      "length": 25,
+      "value": "\"\u0000\u0001characteristic\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 41275,
+      "length": 25,
+      "value": "\"CharacteristicValueInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 41367,
+      "length": 51,
+      "value": "\"\u0000\u0001characteristic\u0000\u0001value\u0000\u0001failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 43405,
+      "length": 28,
+      "value": "\"WriteCharacteristicRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 43500,
+      "length": 37,
+      "value": "\"\u0000\u0001characteristic\u0000\u0001value\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 45273,
+      "length": 25,
+      "value": "\"WriteCharacteristicInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 45365,
+      "length": 44,
+      "value": "\"\u0000\u0001characteristic\u0000\u0002\u0002failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 47151,
+      "length": 21,
+      "value": "\"NegotiateMtuRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 47239,
+      "length": 33,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001mtuSize\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 48670,
+      "length": 18,
+      "value": "\"NegotiateMtuInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 48755,
+      "length": 47,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001mtuSize\u0000\u0001failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 50741,
+      "length": 15,
+      "value": "\"BleStatusInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 50823,
+      "length": 17,
+      "value": "\"\u0000\u0001status\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 51981,
+      "length": 33,
+      "value": "\"ChangeConnectionPriorityRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 52081,
+      "length": 34,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001priority\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 53554,
+      "length": 30,
+      "value": "\"ChangeConnectionPriorityInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 53651,
+      "length": 33,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001failure\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 55411,
+      "length": 23,
+      "value": "\"CharacteristicAddress\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 55501,
+      "length": 117,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001serviceUuid\u0000\u0001characteristicUuid\u0000\u0001serviceInstanceId\u0000\u0001characteristicInstanceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 58275,
+      "length": 18,
+      "value": "\"ServiceDataEntry\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 58360,
+      "length": 33,
+      "value": "\"\u0000\u0001serviceUuid\u0000\u0001data\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 60096,
+      "length": 29,
+      "value": "\"ServicesWithCharacteristics\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 60192,
+      "length": 16,
+      "value": "\"\u0000\u0001items\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 61375,
+      "length": 28,
+      "value": "\"ServiceWithCharacteristics\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 61470,
+      "length": 42,
+      "value": "\"\u0000\u0001serviceId\u0000\u0001characteristics\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 63282,
+      "length": 25,
+      "value": "\"DiscoverServicesRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 63374,
+      "length": 19,
+      "value": "\"\u0000\u0001deviceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 64559,
+      "length": 22,
+      "value": "\"DiscoverServicesInfo\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 64648,
+      "length": 34,
+      "value": "\"\u0000\u0001deviceId\u0000\u0001services\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 66096,
+      "length": 19,
+      "value": "\"DiscoveredService\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 66182,
+      "length": 117,
+      "value": "\"\u0000\u0001serviceUuid\u0000\u0001characteristicUuids\u0000\u0001includedServices\u0000\u0001characteristics\u0000\u0001serviceInstanceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 68969,
+      "length": 26,
+      "value": "\"DiscoveredCharacteristic\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 69062,
+      "length": 191,
+      "value": "\"\u0000\u0001characteristicId\u0000\u0001serviceId\u0000\u0001isReadable\u0000\u0001isWritableWithResponse\u0000\u0001isWritableWithoutResponse\u0000\u0001isNotifiable\u0000\u0001isIndicatable\u0000\u0001characteristicInstanceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 72809,
+      "length": 17,
+      "value": "\"ReadRssiRequest\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 72893,
+      "length": 19,
+      "value": "\"\u0000\u0001deviceId\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 74056,
+      "length": 16,
+      "value": "\"ReadRssiResult\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 74139,
+      "length": 15,
+      "value": "\"\u0000\u0001rssi\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 75260,
+      "length": 6,
+      "value": "\"Uuid\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 75333,
+      "length": 15,
+      "value": "\"\u0000\u0001data\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 76448,
+      "length": 16,
+      "value": "\"GenericFailure\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 76531,
+      "length": 29,
+      "value": "\"\u0000\u0001code\u0000\u0001message\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 77925,
+      "length": 15,
+      "value": "\"IsConnectable\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData\/bledata.pb.swift",
+      "kind": "StringLiteral",
+      "offset": 78007,
+      "length": 15,
+      "value": "\"\u0000\u0001code\u0000\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Central.swift",
+      "kind": "BooleanLiteral",
+      "offset": 1284,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/CharacteristicNotify\/CharacteristicNotifyTaskSpec.swift",
+      "kind": "StringLiteral",
+      "offset": 255,
+      "length": 8,
+      "value": "\"NOTIFY\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/CharacteristicWrite\/CharacteristicWriteTaskSpec.swift",
+      "kind": "StringLiteral",
+      "offset": 252,
+      "length": 7,
+      "value": "\"WRITE\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/Connect\/ConnectTaskSpec.swift",
+      "kind": "StringLiteral",
+      "offset": 213,
+      "length": 9,
+      "value": "\"CONNECT\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData extras\/FailureCodes.swift",
+      "kind": "IntegerLiteral",
+      "offset": 57,
+      "length": 15,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData extras\/FailureCodes.swift",
+      "kind": "IntegerLiteral",
+      "offset": 144,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/BleData extras\/FailureCodes.swift",
+      "kind": "IntegerLiteral",
+      "offset": 420,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/PeripheralTaskRegistry\/PeripheralTaskRegistry.swift",
+      "kind": "IntegerLiteral",
+      "offset": 5111,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/PluginController.swift",
+      "kind": "IntegerLiteral",
+      "offset": 686,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/PluginController.swift",
+      "kind": "Array",
+      "offset": 822,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/ReadRssi\/ReadRssiTaskSpec.swift",
+      "kind": "StringLiteral",
+      "offset": 226,
+      "length": 11,
+      "value": "\"READ RSSI\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/ReactiveBle\/Tasks\/ServicesWithCharacteristicsDiscovery\/ServicesWithCharacteristicsDiscoveryTaskSpec.swift",
+      "kind": "StringLiteral",
+      "offset": 435,
+      "length": 14,
+      "value": "\"DISCOVER S&C\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 3439,
+      "length": 12,
+      "value": "\"initialize\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 3617,
+      "length": 14,
+      "value": "\"deinitialize\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 3797,
+      "length": 16,
+      "value": "\"scanForDevices\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 4024,
+      "length": 17,
+      "value": "\"connectToDevice\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 4254,
+      "length": 22,
+      "value": "\"disconnectFromDevice\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 4494,
+      "length": 16,
+      "value": "\"clearGattCache\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 4799,
+      "length": 35,
+      "value": "\"Operation is not supported on iOS\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 4972,
+      "length": 27,
+      "value": "\"requestConnectionPriority\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 5319,
+      "length": 35,
+      "value": "\"Operation is not supported on iOS\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 5492,
+      "length": 18,
+      "value": "\"discoverServices\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 5725,
+      "length": 23,
+      "value": "\"getDiscoveredServices\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 5968,
+      "length": 19,
+      "value": "\"readNotifications\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 6223,
+      "length": 19,
+      "value": "\"stopNotifications\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 6485,
+      "length": 20,
+      "value": "\"readCharacteristic\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 6724,
+      "length": 33,
+      "value": "\"writeCharacteristicWithResponse\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 6990,
+      "length": 36,
+      "value": "\"writeCharacteristicWithoutResponse\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 7262,
+      "length": 18,
+      "value": "\"negotiateMtuSize\""
+    },
+    {
+      "filePath": "\/Volumes\/MyDisk\/Home\/migrated-from-internal\/pub-cache\/hosted\/pub.dev\/reactive_ble_mobile-5.4.2\/darwin\/Classes\/Plugin\/SwiftReactiveBlePlugin.swift",
+      "kind": "StringLiteral",
+      "offset": 7504,
+      "length": 10,
+      "value": "\"readRssi\""
+    }
+  ]
+}

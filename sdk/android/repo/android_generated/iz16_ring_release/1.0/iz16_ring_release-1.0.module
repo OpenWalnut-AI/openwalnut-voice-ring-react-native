@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "android_generated",
+    "module": "iz16_ring_release",
+    "version": "1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-a5cb96369ef86c7e85abf5d662a1ca5d89775053"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "iz16_ring_release-1.0.aar",
+          "url": "iz16_ring_release-1.0.aar",
+          "size": 12808,
+          "sha512": "4d1d6f9f37d1ac9269d197b9723ce636865b1ff8f99383d9171dbb1c0d2341dd8fce75de4a304f8894da76ea15b50f625ddf3c7f0df038b558953e249abc6bea",
+          "sha256": "0e459deed5a02f4ecdb40c630c8eeaa5692ff70888fc81876750c02e2ae2d71b",
+          "sha1": "7d01461316d7922387c26bd336f0c3ce87d8fbd9",
+          "md5": "dea2c675f3733cb0191b99afb5f58a78"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-a5cb96369ef86c7e85abf5d662a1ca5d89775053"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1"
+          }
+        },
+        {
+          "group": "dev.fluttercommunity.plus.device_info",
+          "module": "device_info_plus_release",
+          "version": {
+            "requires": "1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "iz16_ring_release-1.0.aar",
+          "url": "iz16_ring_release-1.0.aar",
+          "size": 12808,
+          "sha512": "4d1d6f9f37d1ac9269d197b9723ce636865b1ff8f99383d9171dbb1c0d2341dd8fce75de4a304f8894da76ea15b50f625ddf3c7f0df038b558953e249abc6bea",
+          "sha256": "0e459deed5a02f4ecdb40c630c8eeaa5692ff70888fc81876750c02e2ae2d71b",
+          "sha1": "7d01461316d7922387c26bd336f0c3ce87d8fbd9",
+          "md5": "dea2c675f3733cb0191b99afb5f58a78"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "iz16_ring_release-1.0-sources.jar",
+          "url": "iz16_ring_release-1.0-sources.jar",
+          "size": 3486,
+          "sha512": "23a40fea2163c0a6eaa9da6342a436874f41b41237f3330af3084c09bd45cc9ac7aaaf29fc9870b14d7825a7acd72d41a2290417d77b430f3ab4e0568544e9df",
+          "sha256": "f29c603c8864ff9c5d71ae66f6004b3a7f0d3ef6c88bc3ac150a9935b32cbd1b",
+          "sha1": "2b381c7890664f0187d7a93aa3bd9fab3f2b2887",
+          "md5": "260ef8d6db3408848f91a5f3e579af4e"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "iz16_ring_release-1.0-javadoc.jar",
+          "url": "iz16_ring_release-1.0-javadoc.jar",
+          "size": 264015,
+          "sha512": "24ffd71720a01cff83e7c66b83bdd25e3432faaa2496413398b9f7ea515d267971bc40137ab89a87a919328434c8d99bf94b04df8e22321c52452f2cb45f197b",
+          "sha256": "d7752a02dfbc9a04d73883b11af9ad7a663dfd82affcaa628b211c29196f6b06",
+          "sha1": "ad908dd2bc2d09cd41c888b4a604bd28a87c52eb",
+          "md5": "7c4949f09caf56258b898c14c799e31d"
+        }
+      ]
+    }
+  ]
+}
