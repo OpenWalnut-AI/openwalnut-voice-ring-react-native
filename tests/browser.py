@@ -1,4 +1,5 @@
 from pathlib import Path
+import html as markup
 import os,subprocess
 cache=Path(os.environ['CACHE'])
 html=Path('demos/react-native/lab.js').read_text()
@@ -6,7 +7,7 @@ import json
 html=json.loads(html.removeprefix("export default ").rstrip(";"))
 stub="""<script>
 let attempts=0;
-const fakeState={connected:false,steps:21,battery:87,firmware:'secret_version',details:{}};
+const fakeState={connected:false,steps:21,battery:87,firmware:'secret_version',details:{name:"IZ16",hardware:"HW-02",interval:300}};
 window.ReactNativeWebView={postMessage(raw){
 if(document.readyState!=='complete')return;
 const {id,op,args}=JSON.parse(raw);
@@ -21,9 +22,18 @@ if(op==='scan'){
   window.receive({type:'scanStopped'});
 }
 if(op==='connect' && args.id==='test-device')fakeState.connected=true;
+if(op==='reconnect')fakeState.connected=true;
+if(op==='measure'){
+ const kind=args.kind;
+ queueMicrotask(()=>window.receive({type:'vitals',value:{kind,completed:true,oxygen:98,heartRate:73,temperature:3658}}));
+}
 if(op==='export'){
+const content=document.getElementById('results').textContent;
+for(const text of ['87%','secret_version','21 步','HW-02','300 秒','1 个采样点','睡眠中','0 条','98%','73 bpm','36.58 °C']){
+ if(!content.includes(text)||args.report.includes(text))throw Error('Invalid display or export: '+text);
+}
 if(document.documentElement.scrollWidth>window.innerWidth)throw Error('overflow');const r=JSON.parse(args.report);
-if(r.rows.filter(x=>x.status==='passed').length===10&&!args.report.includes('secret_version')&&r.manual[0].status==='passed')document.title='EXPORT_OK';
+if(r.rows.filter(x=>x.status==='passed').length===13&&!args.report.includes('secret_version')&&r.manual[0].status==='passed')parent.document.title='EXPORT_OK';
 }
 const data={syncHistory:[{timestamp:123}],sleep:[{at:123,asleep:true}],clips:[]};
 queueMicrotask(()=>window.receive({id,value:data[op]??fakeState}));
@@ -42,7 +52,16 @@ const matches=document.querySelectorAll('#devices button');
 if(matches.length!==1)throw Error('Expected one deduplicated device');
 matches[0].click();await pause();
 if(!fakeState.connected||document.querySelector('#devices button'))throw Error('Selection failed');
+fakeState.connected=false;
+fakeState.savedId='saved-device';
+window.receive({type:'state',value:fakeState});
+const saved=document.getElementById('saved');
+if(saved.hidden||saved.disabled)throw Error('Missing saved ring');
+saved.click();await pause();
+if(!fakeState.connected||!saved.hidden)throw Error('Reconnect failed');
+document.getElementById('worn').checked=true;
 document.getElementById('run').click();
+await new Promise(done=>setTimeout(done,4150));
 setTimeout(()=>{
 document.querySelector('[data-op=find]').click();
 setTimeout(()=>{
@@ -55,6 +74,9 @@ document.getElementById('export').click();
 page=cache/'test.html'
 page.write_text(html.replace('<title>',stub+'<title>'))
 for width in [320,393,768]:
- result=subprocess.run([os.environ.get('CHROME','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),'--headless','--disable-background-networking','--disable-gpu','--user-data-dir='+str(cache/'headless'),'--window-size='+str(width)+',852','--virtual-time-budget=2000','--dump-dom',page.as_uri()],capture_output=True,timeout=35)
+ viewport=cache/'viewport.html'
+ content=page.read_text().replace("if(document.documentElement.scrollWidth",f"if(window.innerWidth!=={width})throw Error('width');if(document.documentElement.scrollWidth")
+ viewport.write_text(f'<title>WAIT</title><iframe width="{width}" height="1850" style="border:0" srcdoc="{markup.escape(content,quote=True)}"></iframe>')
+ result=subprocess.run([os.environ.get('CHROME','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),'--headless','--disable-background-networking','--disable-gpu','--user-data-dir='+str(cache/'headless'),'--window-size='+str(width)+',852','--virtual-time-budget=6500','--dump-dom',viewport.as_uri()],capture_output=True,timeout=35)
  assert b'<title>EXPORT_OK</title>' in result.stdout, result.stderr[-500:]
  print(width,'export OK')

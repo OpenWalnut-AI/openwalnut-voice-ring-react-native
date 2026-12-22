@@ -15,5 +15,9 @@ Repeat for Android native, iOS native, Flutter Android, Flutter iOS, React Nativ
 ## Discovery and measurement recovery
 
 - Check the connection card while granting Bluetooth access. If the list stays empty after 15 seconds, wake the ring, disconnect other clients and retry. Use Reconnect for a previously selected device.
-- During the optional worn checks, keep the finger still. The demo waits two seconds between sensors and retries once after three seconds if the ring explicitly reports that it is busy.
+- During the optional worn checks, keep the finger still. The demo checks oxygen (30 s), heart rate (30 s) and temperature (10 s) before history and sleep downloads. It waits two seconds before oxygen and temperature. Only an explicit busy response triggers retries, up to six at 5.5-second intervals. Stop cancels a pending retry.
 - A missing terminal reading fails that check. Verify that temperature still runs after a missing oxygen result if the stop command succeeds and the session remains connected. A failed stop, command timeout or disconnection blocks subsequent checks. These are safety checks for the test sequence.
+
+## On-screen results
+
+Check that passed rows show battery or charging state, firmware, steps, device details, record counts and the latest sample time when available. Oxygen is a percentage, heart rate is in bpm and temperature is in degrees Celsius. Sleep counts represent samples, not nights or scores. A new run clears previous values. JSON reports deliberately omit these readings.

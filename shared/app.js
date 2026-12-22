@@ -25,9 +25,14 @@ function event(type,accept,ms){
   promise.catch(()=>{});
   return {promise,cancel:()=>done(null,'CANCELLED')};
 }
+let savedId=null;
 function status(s){
   if(typeof s?.connected!=='boolean')return;
   connected=s.connected;
+  savedId=s.savedId||null;
+  $('saved').hidden=connected||!savedId;
+  $('saved').textContent=savedId?'已保存 · IZ16 · '+savedId.slice(-4)+'　点此连接':'';
+
   $('state').textContent=connected?'IZ16 已连接':s.savedId?'已保存 · 未连接':'等待连接';
   $('info').textContent=connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+'   ·   固件 '+(s.firmware||'—'):'请将戒指放在手机附近';
   if(connected){scanning=false;discovery('');clearDevices()}
@@ -41,9 +46,10 @@ window.receive=m=>{
   if(type==='state')status(v);
   if(type==='vitals'&&v&&!v.completed&&!v.error)notice('测量中 · '+(v.progress??0)+'%');
   if(type==='found'){
-    if(!scanning||devices.has(v.id))return;
+    if(connected||busy&&!scanning||devices.has(v.id))return;
+    if(savedId===v.id){discovery('发现已保存的戒指，请点下方设备连接。');return}
     const b=document.createElement('button');
-    b.textContent=(v.name||'IZ16')+' · '+v.rssi+' dBm · '+v.id.slice(-4);
+    b.textContent=(v.name||'IZ16')+(v.rssi==null?' · 系统已连接':' · '+v.rssi+' dBm')+' · '+v.id.slice(-4);
     b.onclick=()=>action(()=>connectRing(v.id));
     devices.set(v.id,b);$('devices').append(b);locks();
     discovery('发现 '+devices.size+' 台设备，请点下方设备连接。');
@@ -54,7 +60,7 @@ window.receive=m=>{
   }
   if(type==='scanStopped'&&scanning){
     scanning=false;
-    if(!devices.size)discovery('未发现 IZ16。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
+    if(!devices.size)discovery(savedId?'未发现其他戒指。点击已保存的戒指即可重连。':'未发现 IZ16。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
   }
   if(type==='touch')$('live').textContent='触摸 · '+v.label;
   if(type==='pinch')$('live').textContent='捏合 · '+v.kind;
@@ -101,7 +107,9 @@ function locks(){
   $('worn').disabled=busy;
   $('yes').disabled=$('no').disabled=busy||!lastCheck||!!liveMode;
   for(const b of $('actions').children)b.disabled=busy||!connected||(liveMode?b.dataset.op!=='stop':b.dataset.op==='stop');
-  for(const id of ['scan','reconnect'])$(id).disabled=busy||connected;
+  $('scan').disabled=busy||connected;
+  $('reconnect').disabled=busy||connected||!savedId;
+  $('saved').disabled=busy||connected;
   $('disconnect').disabled=busy||!connected;
 }
 async function action(fn){
@@ -112,16 +120,31 @@ async function action(fn){
 }
 const labels={pending:'待执行',running:'进行中',passed:'通过',failed:'失败',skipped:'跳过'};
 const reasons={STOP_FAILED:'未确认停止，请断开后重试',NOT_WORN:'未检测到佩戴，请调整松紧',CHARGING:'请从充电座取下',BUSY:'戒指仍忙，请稍后重试',NO_FINAL:'未收到最终结果',NO_READING:'无有效读数，请保持静止',SELECT_DEVICE:'请先扫描选择',DEPENDENCY:'前置未通过',NOT_SELECTED:'未选',EMPTY:'无记录',CANCELLED:'已停止',SDK_ERROR:'调用异常',INVALID_RESPONSE:'响应异常',TIMEOUT:'超时',DISCONNECTED:'断开',MEASUREMENT_FAILED:'测量异常'};
-function list(target,items){
+function list(target,items,readings){
   $(target).replaceChildren();
   for(const r of items){
     const row=document.createElement('article'), result=document.createElement('em');
-    row.textContent=r.name;result.className=r.status;result.textContent=labels[r.status]+(r.reason?' · '+reasons[r.reason]:'');
+    const label=document.createElement('span');
+    label.textContent=r.name;
+    row.append(label);
+    const reading=readings?.get(r.id);
+    if(reading&&r.status==='passed'){
+      const value=document.createElement('strong');
+      value.className='reading';
+      value.textContent=reading.value;
+      row.append(value);
+      if(reading.note){
+        const note=document.createElement('small');
+        note.textContent=reading.note;
+        row.append(note);
+      }
+    }
+    result.className=r.status;result.textContent=r.waiting?'戒指忙，等待重试 '+r.retries+'/6':labels[r.status]+(r.reason?' · '+reasons[r.reason]:'');
     row.append(result);$(target).append(row);
   }
 }
-const runner=suite({name:host,call,event,interrupt:()=>waiter?.done(null,'CANCELLED'),update:r=>{
-  list('results',r.rows);
+const runner=suite({name:host,call,event,interrupt:()=>waiter?.done(null,'CANCELLED'),update:(r,readings)=>{
+  list('results',r.rows,readings);
   const n=s=>r.rows.filter(x=>x.status===s).length;
   const done=n('passed')+n('failed')+n('skipped');
   $('fill').style.width=(100*done/r.rows.length)+'%';
@@ -146,6 +169,7 @@ $('scan').onclick=()=>action(async()=>{
 $('reconnect').onclick=()=>action(async()=>{
   if(await prepareDiscovery())await connectRing();
 });
+$('saved').onclick=$('reconnect').onclick;
 $('disconnect').onclick=()=>action(async()=>{status(await call('disconnect'));lastCheck=null;notice('已断开')});
 $('export').onclick=()=>action(async()=>{
   const report=JSON.stringify({...runner.report(),manual,exported:new Date().toISOString()},null,2);
