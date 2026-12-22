@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import CoreBluetooth
 import Flutter
 import FlutterPluginRegistrant
 
@@ -10,6 +11,7 @@ public final class FullRing {
     private let channel: FlutterMethodChannel
     private var observers = [NSObjectProtocol]()
     private var pending = [UUID: Reply]()
+    private var permission: BluetoothPrompt?
     private var ready = false
     private var closed = false
     private var closing = false
@@ -69,6 +71,24 @@ public final class FullRing {
         guard ready && !closing && !["open","close","lifecycle"].contains(operation) else {
             reply("Client unavailable or reserved operation", nil); return
         }
+        // Ask from the foreground host before delegating to the headless engine.
+        if operation == "prepare", CBManager.authorization == .notDetermined,
+           let options = try? JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any],
+           options["request"] as? Bool == true {
+            guard permission == nil else { reply("Bluetooth request pending", nil); return }
+            let prompt = BluetoothPrompt()
+            permission = prompt
+            prompt.start { [weak self] allowed in
+                guard let self = self else { return }
+                self.permission = nil
+                guard allowed, self.ready, !self.closing else {
+                    reply("Bluetooth access unavailable", nil)
+                    return
+                }
+                self.send(operation, json, reply)
+            }
+            return
+        }
         send(operation, json, reply)
     }
 
@@ -88,11 +108,41 @@ public final class FullRing {
         guard !closed else { return }
         closing = true
         closed = true
+        permission?.finish(false)
         for observer in observers { NotificationCenter.default.removeObserver(observer) }
         channel.setMethodCallHandler(nil)
         engine.destroyContext()
         let callbacks = pending
         pending.removeAll()
         for callback in callbacks.values { callback(reason,nil) }
+    }
+}
+
+
+private final class BluetoothPrompt: NSObject, CBCentralManagerDelegate {
+    private var manager: CBCentralManager?
+    private var completion: ((Bool) -> Void)?
+
+    func start(_ callback: @escaping (Bool) -> Void) {
+        completion = callback
+        manager = CBCentralManager(delegate: self, queue: .main,
+            options: [CBCentralManagerOptionShowPowerAlertKey: false])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
+            self?.finish(false)
+        }
+    }
+
+    func centralManagerDidUpdateState(_ central: CBCentralManager) {
+        guard central.state != .unknown, central.state != .resetting,
+              CBManager.authorization != .notDetermined else { return }
+        finish(CBManager.authorization == .allowedAlways)
+    }
+
+    func finish(_ allowed: Bool) {
+        let callback = completion
+        completion = nil
+        manager?.delegate = nil
+        manager = nil
+        callback?(allowed)
     }
 }

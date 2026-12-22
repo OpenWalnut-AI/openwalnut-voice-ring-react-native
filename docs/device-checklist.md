@@ -11,3 +11,9 @@ Repeat for Android native, iOS native, Flutter Android, Flutter iOS, React Nativ
 - Check the LED and vibration where supported. Restore the previous LED state.
 - Turn Bluetooth off during sync. Check failures or skips, then reconnect.
 - Export JSON, cancel one export, retry and open the saved file. Check host, check results, manual items and absence of personal data. Save the file before switching apps.
+
+## Discovery and measurement recovery
+
+- Check the connection card while granting Bluetooth access. If the list stays empty after 15 seconds, wake the ring, disconnect other clients and retry. Use Reconnect for a previously selected device.
+- During the optional worn checks, keep the finger still. The demo waits two seconds between sensors and retries once after three seconds if the ring explicitly reports that it is busy.
+- A missing terminal reading fails that check. Verify that temperature still runs after a missing oxygen result if the stop command succeeds and the session remains connected. A failed stop, command timeout or disconnection blocks subsequent checks. These are safety checks for the test sequence.

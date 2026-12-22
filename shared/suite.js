@@ -31,14 +31,46 @@ function suite(host) {
     }],
     ['录音列表','clips',async () => valid(await call('clips'),Array.isArray)],
     ...[['心率','heartRate'],['血氧','spo2'],['温度','temperature']].map(([title,kind])=>[title,kind,async()=>{
-      const listener=event('vitals',v=>v?.kind===kind&&(v.completed||v.error),45000);
-      try{
-        await call('measure',{kind,seconds:30});
-        const v=await listener.promise;
-        if(v.error)throw Error('MEASUREMENT_FAILED');
+      // Give the sensor time to switch modes. Retry only an explicit busy reply.
+      for(let attempt=0;attempt<2;attempt++){
+        if(kind!=='heartRate'||attempt){
+          await new Promise(resolve=>setTimeout(resolve,attempt?3000:2000));
+          if(aborted)return;
+          if(!(await call('state'))?.connected)throw Error('DISCONNECTED');
+          if(aborted)return;
+        }
+        const listener=event('vitals',v=>v?.kind===kind&&!!(v.completed||v.error),45000);
+        let v;
+        try{
+          await call('measure',{kind,seconds:30});
+          try{
+            v=await listener.promise;
+          }catch(error){
+            // Only a missing terminal event is recoverable after a successful stop.
+            if(error.message!=='TIMEOUT')throw error;
+            throw Error('NO_FINAL');
+          }
+        }finally{
+          listener.cancel();
+          try{await call('stopMeasurement')}
+          catch(error){throw Error(error.message==='TIMEOUT'?'TIMEOUT':'STOP_FAILED')}
+        }
+        if(aborted)return;
+        if(v.error){
+          if(v.worn==='busy'||/ring is busy/i.test(v.error)){
+            if(!attempt)continue;
+            throw Error('BUSY');
+          }
+          if(v.worn==='notWorn')throw Error('NOT_WORN');
+          if(v.worn==='charging')throw Error('CHARGING');
+          if(/no final reading/i.test(v.error))throw Error('NO_FINAL');
+          if(/no valid|temperature check failed/i.test(v.error))throw Error('NO_READING');
+          throw Error('MEASUREMENT_FAILED');
+        }
         const n=v[kind==='spo2'?'oxygen':kind];
-        valid(n,x=>Number.isFinite(x)&&x>0);
-      }finally{listener.cancel();await call('stopMeasurement')}
+        valid(n,x=>v.completed&&Number.isFinite(x)&&x>0&&(kind!=='spo2'||x<=100));
+        return;
+      }
     }])
   ];
   const report=()=>({schema:1,host:host.name,kit:'0.2.1',started,ended,running,rows:rows.map(r=>({...r}))});
@@ -63,8 +95,8 @@ function suite(host) {
           else row.status='passed';
         }catch(e){
           row.status=aborted?'skipped':'failed';
-          row.reason=aborted?'CANCELLED':['TIMEOUT','INVALID_RESPONSE','MEASUREMENT_FAILED','DISCONNECTED'].includes(e.message)?e.message:'SDK_ERROR';
-          if(row.reason==='TIMEOUT'||row.reason==='DISCONNECTED')blocked=true;
+          row.reason=aborted?'CANCELLED':['STOP_FAILED','NOT_WORN','CHARGING','BUSY','NO_FINAL','NO_READING','TIMEOUT','INVALID_RESPONSE','MEASUREMENT_FAILED','DISCONNECTED'].includes(e.message)?e.message:'SDK_ERROR';
+          if(['TIMEOUT','DISCONNECTED','STOP_FAILED'].includes(row.reason))blocked=true;
         }
         row.ms=Date.now()-start;
         if(i<4&&row.status!=='passed')blocked=true;

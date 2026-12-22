@@ -67,3 +67,57 @@ test('measurement event belongs to the current check',async()=>{
  }});
  await run.run(true);assert.equal(kinds.length,0);assert.ok(run.report().rows.slice(10).every(r=>r.status==='passed'));
 });
+
+test('busy oxygen retries once and preserves the temperature check',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let count=0;
+  const {run,calls}=fixture({},async()=>{
+    count++;
+    if(count===2)return {worn:'busy',error:'busy'};
+    return {completed:true,heartRate:70,oxygen:97,temperature:3600};
+  });
+  const task=run.run(true);
+  for(const delay of [2000,3000,2000]){
+    await new Promise(resolve=>setImmediate(resolve));
+    t.mock.timers.tick(delay);
+  }
+  await task;
+  assert.equal(calls.filter(c=>c==='stopMeasurement').length,4);
+  assert.ok(run.report().rows.slice(10).every(r=>r.status==='passed'));
+});
+test('missing oxygen is not a pass and does not prevent temperature',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  let count=0;
+  const {run}=fixture({},async()=>++count===2?{error:'No final reading arrived.'}:{completed:true,heartRate:70,temperature:3600});
+  const task=run.run(true);
+  for(let i=0;i<2;i++){
+    await new Promise(resolve=>setImmediate(resolve));
+    t.mock.timers.tick(2000);
+  }
+  await task;
+  assert.equal(run.report().rows[11].reason,'NO_FINAL');
+  assert.equal(run.report().rows[12].status,'passed');
+});
+
+test('oxygen event timeout continues only after stop and connection check',async t=>{
+  t.mock.timers.enable({apis:['setTimeout']});
+  for(const stopFails of [false,true]){
+    let count=0;
+    const {run,calls}=fixture({stopMeasurement:()=>{
+      if(count===2&&stopFails)throw Error('Failed');
+    }},async()=>{
+      if(++count===2)throw Error('TIMEOUT');
+      return {completed:true,heartRate:72,temperature:3600};
+    });
+    const task=run.run(true);
+    for(let i=0;i<2;i++){
+      await new Promise(resolve=>setImmediate(resolve));
+      t.mock.timers.tick(2000);
+    }
+    await task;
+    const rows=run.report().rows;
+    assert.equal(rows[11].reason,stopFails?'STOP_FAILED':'NO_FINAL');
+    assert.equal(rows[12].status,stopFails?'skipped':'passed');
+    if(!stopFails)assert.deepEqual(calls.slice(-4),['stopMeasurement','state','measure','stopMeasurement']);
+  }
+});

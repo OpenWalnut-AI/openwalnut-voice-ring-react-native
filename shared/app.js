@@ -30,6 +30,7 @@ function status(s){
   connected=s.connected;
   $('state').textContent=connected?'IZ16 已连接':s.savedId?'已保存 · 未连接':'等待连接';
   $('info').textContent=connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+'   ·   固件 '+(s.firmware||'—'):'请将戒指放在手机附近';
+  if(connected){scanning=false;discovery('');clearDevices()}
   if(!connected){lastCheck=null;waiter?.done(null,'DISCONNECTED');liveMode=null;}
   if(liveMode==='startVoiceRecording'&&!s.recording){liveMode=null;$('live').textContent='录音已停止，请确认结果'}
   locks();
@@ -40,20 +41,58 @@ window.receive=m=>{
   if(type==='state')status(v);
   if(type==='vitals'&&v&&!v.completed&&!v.error)notice('测量中 · '+(v.progress??0)+'%');
   if(type==='found'){
-    if(devices.has(v.id))return;
+    if(!scanning||devices.has(v.id))return;
     const b=document.createElement('button');
     b.textContent=(v.name||'IZ16')+' · '+v.rssi+' dBm · '+v.id.slice(-4);
-    b.onclick=()=>action(async()=>{await call('stopScan');status(await call('connect',{id:v.id}));clearDevices();notice('已选择设备，可以开始检测')});
+    b.onclick=()=>action(()=>connectRing(v.id));
     devices.set(v.id,b);$('devices').append(b);locks();
+    discovery('发现 '+devices.size+' 台设备，请点下方设备连接。');
   }
-  if(type==='scanError')notice('扫描失败，请检查权限');
-  if(type==='scanStopped'&&!devices.size&&!busy)notice('未发现设备，请靠近戒指再试');
+  if(type==='scanError'&&scanning){
+    scanning=false;
+    discovery('扫描失败，请检查蓝牙权限后重试。');
+  }
+  if(type==='scanStopped'&&scanning){
+    scanning=false;
+    if(!devices.size)discovery('未发现 IZ16。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
+  }
   if(type==='touch')$('live').textContent='触摸 · '+v.label;
   if(type==='pinch')$('live').textContent='捏合 · '+v.kind;
   if(type==='motion'&&liveMode==='startImu')$('live').textContent='俯仰 '+Math.round(v.pitch)+'° · 横滚 '+Math.round(v.roll)+'°';
   if(type==='levels'&&liveMode==='startVoiceRecording')$('live').textContent='录音中 · '+Math.round(Math.max(0,...v)*100)+'%';
   if(waiter?.type===type&&waiter.accept(v))waiter.done(v);
 };
+let scanning=false;
+function discovery(message){
+  $('discovery').textContent=message;
+}
+async function prepareDiscovery(){
+  scanning=false;
+  discovery('正在检查蓝牙，请在系统提示中允许访问。');
+  try{
+    await call('stopScan');
+    await call('prepare',{request:true});
+    return true;
+  }catch{
+    discovery('蓝牙未就绪。请开启蓝牙，在系统设置中允许本应用访问蓝牙或附近设备，然后重试。');
+    return false;
+  }
+}
+async function connectRing(id){
+  scanning=false;
+  discovery('正在连接并读取戒指状态…');
+  try{
+    await call('stopScan');
+    const result=id?await call('connect',{id}):await call('reconnect');
+    status(result);
+    if(!result.connected)throw Error('DISCONNECTED');
+    clearDevices();
+    discovery('');
+    notice('已连接，可以开始检测');
+  }catch{
+    discovery('连接失败，请断开其他应用与戒指的连接，靠近手机后重新扫描。');
+  }
+}
 function clearDevices(){devices.clear();$('devices').replaceChildren()}
 function locks(){
   for(const b of document.querySelectorAll('button'))b.disabled=busy;
@@ -72,7 +111,7 @@ async function action(fn){
   finally{busy=false;locks()}
 }
 const labels={pending:'待执行',running:'进行中',passed:'通过',failed:'失败',skipped:'跳过'};
-const reasons={SELECT_DEVICE:'请先扫描选择',DEPENDENCY:'前置未通过',NOT_SELECTED:'未选',EMPTY:'无记录',CANCELLED:'已停止',SDK_ERROR:'调用异常',INVALID_RESPONSE:'响应异常',TIMEOUT:'超时',DISCONNECTED:'断开',MEASUREMENT_FAILED:'测量异常'};
+const reasons={STOP_FAILED:'未确认停止，请断开后重试',NOT_WORN:'未检测到佩戴，请调整松紧',CHARGING:'请从充电座取下',BUSY:'戒指仍忙，请稍后重试',NO_FINAL:'未收到最终结果',NO_READING:'无有效读数，请保持静止',SELECT_DEVICE:'请先扫描选择',DEPENDENCY:'前置未通过',NOT_SELECTED:'未选',EMPTY:'无记录',CANCELLED:'已停止',SDK_ERROR:'调用异常',INVALID_RESPONSE:'响应异常',TIMEOUT:'超时',DISCONNECTED:'断开',MEASUREMENT_FAILED:'测量异常'};
 function list(target,items){
   $(target).replaceChildren();
   for(const r of items){
@@ -96,8 +135,17 @@ $('run').onclick=()=>runner.report().running?(runner.stop(),notice('正在停止
   await call('stopScan');
   await runner.run($('worn').checked);
 });
-$('scan').onclick=()=>action(async()=>{clearDevices();await call('prepare',{request:true});await call('scan');notice('扫描中，请选择自己的戒指')});
-$('reconnect').onclick=()=>action(async()=>{await call('prepare',{request:true});status(await call('reconnect'));notice('已重连')});
+$('scan').onclick=()=>action(async()=>{
+  clearDevices();
+  if(!await prepareDiscovery())return;
+  scanning=true;
+  discovery('正在扫描附近的 IZ16，最长 15 秒…');
+  try{await call('scan')}
+  catch{scanning=false;discovery('无法开始扫描，请检查蓝牙后重试。')}
+});
+$('reconnect').onclick=()=>action(async()=>{
+  if(await prepareDiscovery())await connectRing();
+});
 $('disconnect').onclick=()=>action(async()=>{status(await call('disconnect'));lastCheck=null;notice('已断开')});
 $('export').onclick=()=>action(async()=>{
   const report=JSON.stringify({...runner.report(),manual,exported:new Date().toISOString()},null,2);
