@@ -6,7 +6,7 @@ Integrate the protected SDK from `sdk/` to connect an IZ16, read health history,
 
 ## Build and test
 
-Run from the repository root on macOS. Install Python 3, Node 24 and Google Chrome for the automated suite. Use Node 24 and npm with JDK 17 and Android SDK 36 or Xcode and CocoaPods. The debug APK is in `artifacts/IZ16-RN.apk`. Open `demos/react-native/ios/HelloWorld.xcworkspace` for signing. Run `npm start` in `demos/react-native` for the Android debug client. The iOS device build is unsigned. Select a signing team and unique bundle ID in Xcode before installing on an iPhone.
+Run from the repository root on macOS. Install Python 3, Node 24 and Google Chrome for the automated suite. Use Node 24 and npm with JDK 17 and Android SDK 36 or Xcode and CocoaPods. The debug APK is in `artifacts/IZ16-RN.apk`. Open `demos/react-native/ios/HelloWorld.xcworkspace` for signing. The Android APK includes its JavaScript bundle and can run without Metro. The iOS device build is unsigned. Select a signing team and unique bundle ID in Xcode before installing on an iPhone.
 
 ```sh
 ./scripts/build.sh test

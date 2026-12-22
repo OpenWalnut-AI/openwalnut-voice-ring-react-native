@@ -6,7 +6,8 @@ import json
 html=json.loads(html.removeprefix("export default ").rstrip(";"))
 stub="""<script>
 const fakeState={connected:true,steps:21,battery:87,firmware:'secret_version',details:{}};
-window.IZ16={postMessage(raw){
+window.ReactNativeWebView={postMessage(raw){
+if(document.readyState!=='complete')return;
 const {id,op,args}=JSON.parse(raw);
 if(op==='export'){
 if(document.documentElement.scrollWidth>window.innerWidth)throw Error('overflow');const r=JSON.parse(args.report);
@@ -16,6 +17,8 @@ const data={syncHistory:[{timestamp:123}],sleep:[{at:123,asleep:true}],clips:[]}
 queueMicrotask(()=>window.receive({id,value:data[op]??fakeState}));
 }};
 window.addEventListener('load',()=>setTimeout(()=>{
+if(document.getElementById('scan').disabled)throw Error('Scan blocked on startup');
+window.receive({type:'state',value:fakeState});
 document.getElementById('run').click();
 setTimeout(()=>{
 document.querySelector('[data-op=find]').click();

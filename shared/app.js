@@ -128,4 +128,6 @@ for(const id of ['yes','no'])$(id).onclick=()=>{
   manual.push({name:lastCheck,status:id==='yes'?'passed':'failed',at:new Date().toISOString()});
   lastCheck=null;list('manual',manual);locks();
 };
-action(async()=>{status(await call('state'));notice('就绪')});
+// The native host requests the initial snapshot after the WebView finishes loading.
+locks();
+if (window.IZ16) action(async()=>{status(await call('state'));notice('就绪')});

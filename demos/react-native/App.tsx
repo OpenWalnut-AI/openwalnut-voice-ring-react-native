@@ -28,6 +28,12 @@ export default function App() {
   return <SafeAreaView style={{flex:1}}>
     {session?<WebView source={source} originWhitelist={['*']} allowFileAccess={false}
       onShouldStartLoadWithRequest={r=>r.url==='about:blank'||r.url.startsWith('data:')}
+      onLoadEnd={() => {
+        session.call('state').then(
+          value => send({type: 'state', value}),
+          () => send({type: 'scanError'}),
+        );
+      }}
       onMessage={e=>handle(e.nativeEvent.data)} />:
       <Text>{failed?'SDK initialization failed':'Opening IZ16…'}</Text>}
   </SafeAreaView>;
