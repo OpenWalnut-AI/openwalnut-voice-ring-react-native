@@ -1,5 +1,7 @@
 # IZ16 Ring SDK for React Native
 
+The demo starts in English. Use the header menu to switch between English and Simplified Chinese without disconnecting the ring or restarting tests. Each app remembers its own language. Exported check names follow the current language. IDs and status codes stay unchanged.
+
 [English API reference](docs/api.md) · [Device checklist](docs/device-checklist.md) · [Demo](demos/react-native)
 
 Integrate the protected SDK from `sdk/` to connect an IZ16, read health history, record audio and process touch and motion gestures. The compiled core protects protocol source during distribution. It does not encrypt BLE traffic.

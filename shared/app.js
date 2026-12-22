@@ -3,7 +3,7 @@ let seq=0, busy=false, waiter, lastCheck, connected=false, liveMode=null;
 const requests=new Map(), manual=[], devices=new Map();
 const host=window.HOST;
 $('host').textContent=host+' · 0.2.1';
-const notice=t=>$('notice').textContent=t;
+const notice=t=>setLabel($('notice'),t);
 function call(op,args={}){
   return new Promise((resolve,reject)=>{
     const id=++seq;
@@ -27,7 +27,7 @@ function event(type,accept,ms){
 }
 // Only recordings started here need host playback. Hold shortcuts can play in the SDK.
 let capture=null,playing=null,clipLabel='';
-function voiceNote(text){$('voice').textContent=text}
+function voiceNote(text){setLabel($('voice'),text)}
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden&&capture)capture.autoplay=false;
 });
@@ -52,7 +52,7 @@ async function finishRecording(session,state){
   liveMode=null;
   locks();
   voiceNote('正在确认录音已保存…');
-  $('live').textContent='';
+  setLabel($('live'),'');
   let saved=false;
   try{
     const clips=await call('clips');
@@ -100,7 +100,7 @@ async function startRecording(){
     liveMode='startVoiceRecording';
     lastCheck='录音与自动回放';
     voiceState(s);
-    $('live').textContent='说话后点「停止并保存」，最长录制 60 秒。';
+    setLabel($('live'),'说话后点「停止并保存」，最长录制 60 秒。');
   }catch(error){
     capture=null;
     voiceNote('录音启动失败');
@@ -124,10 +124,10 @@ function status(s){
   connected=s.connected;
   savedId=s.savedId||null;
   $('saved').hidden=connected||!savedId;
-  $('saved').textContent=savedId?'已保存 · IZ16 · '+savedId.slice(-4)+'　点此连接':'';
+  setLabel($('saved'),savedId?'已保存 · IZ16 · '+savedId.slice(-4)+' · 点此连接':'');
 
-  $('state').textContent=connected?'IZ16 已连接':s.savedId?'已保存 · 未连接':'等待连接';
-  $('info').textContent=connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+'   ·   固件 '+(s.firmware||'—'):'请将戒指放在手机附近';
+  setLabel($('state'),connected?'IZ16 已连接':s.savedId?'已保存 · 未连接':'等待连接');
+  setLabel($('info'),connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+' · 固件 '+(s.firmware||'—'):'请将戒指放在手机附近');
   if(connected){scanning=false;discovery('');clearDevices()}
   if(!connected){lastCheck=null;waiter?.done(null,'DISCONNECTED');liveMode=null;}
   voiceState(s);
@@ -142,7 +142,10 @@ window.receive=m=>{
     if(connected||busy&&!scanning||devices.has(v.id))return;
     if(savedId===v.id){discovery('发现已保存的戒指，请点下方设备连接。');return}
     const b=document.createElement('button');
-    b.textContent=(v.name||'IZ16')+(v.rssi==null?' · 系统已连接':' · '+v.rssi+' dBm')+' · '+v.id.slice(-4);
+    const deviceName=document.createTextNode(v.name||'IZ16');
+    const signal=document.createElement('span');
+    b.append(deviceName,signal);
+    setLabel(signal,(v.rssi==null?' · 系统已连接':' · '+v.rssi+' dBm')+' · '+v.id.slice(-4));
     b.onclick=()=>action(()=>connectRing(v.id));
     devices.set(v.id,b);$('devices').append(b);locks();
     discovery('发现 '+devices.size+' 台设备，请点下方设备连接。');
@@ -155,15 +158,16 @@ window.receive=m=>{
     scanning=false;
     if(!devices.size)discovery(savedId?'未发现其他戒指。点击已保存的戒指即可重连。':'未发现 IZ16。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
   }
-  if(type==='touch')$('live').textContent='触摸 · '+v.label;
-  if(type==='pinch')$('live').textContent='捏合 · '+v.kind;
-  if(type==='motion'&&liveMode==='startImu')$('live').textContent='俯仰 '+Math.round(v.pitch)+'° · 横滚 '+Math.round(v.roll)+'°';
-  if(type==='levels'&&liveMode==='startVoiceRecording')$('live').textContent='录音中 · '+Math.round(Math.max(0,...v)*100)+'%';
+  if(type==='touch')setLabel($('live'),'触摸 · '+v.label);
+  if(type==='pinch')setLabel($('live'),'捏合 · '+v.kind);
+  if(type==='motion'&&liveMode==='startImu')setLabel($('live'),'俯仰 '+Math.round(v.pitch)+'° · 横滚 '+Math.round(v.roll)+'°');
+  if(type==='levels'&&liveMode==='startVoiceRecording')setLabel($('live'),'录音中 · '+Math.round(Math.max(0,...v)*100)+'%');
   if(waiter?.type===type&&waiter.accept(v))waiter.done(v);
 };
+setupLanguage();
 let scanning=false;
 function discovery(message){
-  $('discovery').textContent=message;
+  setLabel($('discovery'),message);
 }
 async function prepareDiscovery(){
   scanning=false;
@@ -198,13 +202,13 @@ function locks(){
   $('run').disabled=busy&&!runner.report().running||!!liveMode;
   $('export').disabled=busy||(!runner.report().ended&&!manual.length)||!!liveMode;
   $('recover').disabled=busy||!connected||!!liveMode||!!playing||!!capture||!$('allowRecovery').checked;
-  $('recoveryNote').textContent=recoveryMessage||(!connected?'请先连接戒指':busy||liveMode||playing||capture?'请先结束当前操作':$('allowRecovery').checked?'请点击上方恢复按钮':'请先勾选上方重启授权');
+  setLabel($('recoveryNote'),recoveryMessage||(!connected?'请先连接戒指':busy||liveMode||playing||capture?'请先结束当前操作':$('allowRecovery').checked?'请点击上方恢复按钮':'请先勾选上方重启授权'));
   $('worn').disabled=busy;
   $('yes').disabled=$('no').disabled=busy||!lastCheck||!!liveMode;
   for(const b of $('actions').children){
     const op=b.dataset.op;
-    if(op==='play')b.textContent=playing?'停止播放':'播放最近录音';
-    if(op==='stop')b.textContent=liveMode==='startVoiceRecording'?'停止并保存':'停止当前测试';
+    if(op==='play')setLabel(b,playing?'停止播放':'播放最近录音');
+    if(op==='stop')setLabel(b,liveMode==='startVoiceRecording'?'停止并保存':'停止当前测试');
     b.disabled=busy||(!connected&&op!=='play')||(liveMode?op!=='stop':op==='stop');
   }
   if(capture?.finishing)for(const b of document.querySelectorAll('button'))b.disabled=true;
@@ -216,7 +220,7 @@ function locks(){
 async function action(fn){
   if(busy||capture?.finishing)return;
   busy=true;locks();
-  try{await fn()}catch(e){notice(e.message==='TIMEOUT'?'请求超时，请断开后重试':'操作失败，请检查权限、连接和设备状态');$('live').textContent='操作未完成'}
+  try{await fn()}catch(e){notice(e.message==='TIMEOUT'?'请求超时，请断开后重试':'操作失败，请检查权限、连接和设备状态');setLabel($('live'),'操作未完成')}
   finally{busy=false;locks()}
 }
 const labels={pending:'待执行',running:'进行中',passed:'通过',failed:'失败',skipped:'跳过'};
@@ -226,21 +230,22 @@ function list(target,items,readings){
   for(const r of items){
     const row=document.createElement('article'), result=document.createElement('em');
     const label=document.createElement('span');
-    label.textContent=r.name;
+    setLabel(label,r.name);
     row.append(label);
     const reading=readings?.get(r.id);
     if(reading&&r.status==='passed'){
       const value=document.createElement('strong');
       value.className='reading';
-      value.textContent=reading.value;
+      if(r.id==='details'||r.id==='firmware')value.textContent=reading.value;
+      else setLabel(value,reading.value);
       row.append(value);
       if(reading.note){
         const note=document.createElement('small');
-        note.textContent=reading.note;
+        setLabel(note,reading.note);
         row.append(note);
       }
     }
-    result.className=r.status;result.textContent=r.waiting?'戒指忙，等待重试 '+r.retries+'/6':labels[r.status]+(r.reason?' · '+reasons[r.reason]:'');
+    result.className=r.status;setLabel(result,r.waiting?'戒指忙，等待重试 '+r.retries+'/6':labels[r.status]+(r.reason?' · '+reasons[r.reason]:''));
     row.append(result);$(target).append(row);
   }
 }
@@ -250,7 +255,7 @@ const runner=suite({name:host,call,event,interrupt:()=>waiter?.done(null,'CANCEL
   const done=n('passed')+n('failed')+n('skipped');
   $('fill').style.width=(100*done/r.rows.length)+'%';
   $('count').textContent=done+' / '+r.rows.length;
-  $('run').textContent=r.running?'停止测试':'重新测试';
+  setLabel($('run'),r.running?'停止测试':'重新测试');
   notice(r.running?'正在检测 · '+(r.rows.find(x=>x.status==='running')?.name||'收尾'):'通过 '+n('passed')+'   失败 '+n('failed')+'   跳过 '+n('skipped'));
   locks();
 }});
@@ -273,13 +278,15 @@ $('reconnect').onclick=()=>action(async()=>{
 $('saved').onclick=$('reconnect').onclick;
 $('disconnect').onclick=()=>action(async()=>{status(await call('disconnect'));lastCheck=null;notice('已断开')});
 $('export').onclick=()=>action(async()=>{
-  const report=JSON.stringify({...runner.report(),manual,exported:new Date().toISOString()},null,2);
+  const snapshot=runner.report();
+  const named=row=>({...row,name:translate(row.name)});
+  const report=JSON.stringify({...snapshot,rows:snapshot.rows.map(named),manual:manual.map(named),exported:new Date().toISOString()},null,2);
   await call('export',{report});notice('已打开系统导出，请选择保存位置或分享对象');
 });
 $('allowRecovery').onchange=()=>{recoveryMessage='';locks()};
 function recoveryStatus(message){
   recoveryMessage=message;
-  $('recoveryNote').textContent=message;
+  setLabel($('recoveryNote'),message);
   voiceNote(message);
 }
 $('recover').onclick=()=>action(async()=>{
@@ -298,15 +305,15 @@ $('recover').onclick=()=>action(async()=>{
 });
 const ends={startTouch:'stopTouch',startPinch:'stopPinch',startImu:'stopImu',startVoiceRecording:'stopVoiceRecording'};
 for(const [op,title] of [['startTouch','触摸手势'],['startPinch','捏合'],['startImu','姿态'],['startVoiceRecording','开始录音'],['stop','停止当前测试'],['play','播放最近录音'],['find','查找与震动'],['led','切换指示灯']]){
-  const b=document.createElement('button');b.textContent=title;b.dataset.op=op;
+  const b=document.createElement('button');setLabel(b,title);b.dataset.op=op;
   b.onclick=()=>action(async()=>{
-    if(op==='startVoiceRecording'&&!$('consent').checked){$('live').textContent='请先勾选录音授权';return}
-    if(op!=='stop'){lastCheck=null;$('live').textContent='正在调用…'}
+    if(op==='startVoiceRecording'&&!$('consent').checked){setLabel($('live'),'请先勾选录音授权');return}
+    if(op!=='stop'){lastCheck=null;setLabel($('live'),'正在调用…')}
     if(op==='startVoiceRecording')return startRecording();
     if(op==='stop'&&liveMode==='startVoiceRecording')return stopRecording();
     if(op==='play'){
       const clips=await call('clips');
-      const clip=playing?clips.find(c=>c.path===playing):clips[0];if(!clip){$('live').textContent='暂无录音';return}
+      const clip=playing?clips.find(c=>c.path===playing):clips[0];if(!clip){setLabel($('live'),'暂无录音');return}
       voiceState(await call('togglePlayback',{id:clip.id}));
     }else if(op==='stop'){await call(ends[liveMode]);liveMode=null;}
     else{
@@ -315,7 +322,7 @@ for(const [op,title] of [['startTouch','触摸手势'],['startPinch','捏合'],[
       if(ends[op])liveMode=op;
     }
     if(op!=='stop'&&connected)lastCheck=title;
-    $('live').textContent=liveMode?title+' · 测试中，请操作戒指后停止':'请确认实际效果';
+    setLabel($('live'),liveMode?title+' · 测试中，请操作戒指后停止':'请确认实际效果');
   });
   $('actions').append(b);
 }

@@ -36,6 +36,13 @@
 @end
 @implementation LabReport
 RCT_EXPORT_MODULE()
+RCT_EXPORT_METHOD(language:(NSString *)value resolver:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
+  NSUserDefaults *defaults = NSUserDefaults.standardUserDefaults;
+  if ([value isEqualToString:@"en"] || [value isEqualToString:@"zh"]) {
+    [defaults setObject:value forKey:@"demoLanguage"];
+  }
+  resolve([defaults stringForKey:@"demoLanguage"] ?: @"en");
+}
 RCT_EXPORT_METHOD(save:(NSString *)report resolver:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
  dispatch_async(dispatch_get_main_queue(), ^{
    NSURL *file = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[NSString stringWithFormat:@"IZ16-RN-%@.json",NSUUID.UUID.UUIDString]]];

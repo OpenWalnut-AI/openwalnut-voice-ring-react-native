@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'">
 <title>IZ16 Lab</title>
 <style>
@@ -10,20 +10,28 @@
 #results small{grid-row:2;grid-column:1/-1;overflow-wrap:anywhere}
 #results .passed{padding:3px 7px;border-radius:7px;background:#e5f7f0}
 #voice:not(:empty){background:#e5f7f0;color:#07534d;padding:12px;border-radius:12px;font-weight:600;font-size:14px}
-#recover{width:100%}#recoveryNote{margin-bottom:0;color:#07534d}</style>
-<header><h1>IZ16 <strong>Lab</strong></h1><small id="host"></small></header>
-<section id="hero"><header><div><small>设备连接</small><div id="state">等待连接</div><small id="info">请将戒指放在手机附近</small></div><div id="icon"></div></header>
-<div class="line"><button id="scan">扫描设备</button><button id="reconnect">重连</button><button id="disconnect">断开</button></div><div id="discovery" role="status" aria-live="polite"></div><button id="saved" hidden></button><div id="devices"></div></section>
-<section id="recovery"><b>录音恢复</b>
-<p>若录音灯不亮，请松开触摸面。恢复时戒指会重启并重连，保留数据，原触摸模式将改为长按录音。恢复期间请勿触碰戒指。</p>
-<label><input id="allowRecovery" type="checkbox"> 同意重启戒指并启用长按录音</label>
-<button class="main" id="recover">恢复录音功能</button><p id="recoveryNote" role="status"></p></section>
-<section><header><b>自动检测</b><small id="count">基础 10 项</small></header>
-<p>首次使用请先扫描并选择戒指。读数只在本页显示，导出报告不含读数。</p>
-<label><input type="checkbox" id="worn"> 已佩戴，增加心率、血氧、温度测试</label>
-<div class="line"><button class="main" id="run">一键测试</button><button id="export" disabled>导出报告</button></div>
-<div id="bar"><div id="fill" style="width:0"></div></div><p role=status id="notice">就绪</p><div id="results"></div></section>
-<section><b>交互测试</b><p>操作后核对实际效果，再标记结果。录音结束后自动保存在本机，前台自动回放一次。</p><label><input type="checkbox" id="consent"> 同意本次录音并保存到本机</label><div id="voice" role="status"></div><div id="actions"></div>
+#recover{width:100%}#recoveryNote{margin-bottom:0;color:#07534d}
+#language{font:inherit;font-size:14px;font-weight:600;color:#07534d;border:1px solid #c9dfda;background:white;border-radius:12px;min-height:44px;padding:0 8px}
+body>header{flex-wrap:wrap;margin-bottom:10px}h1{white-space:nowrap}#host{flex:1;min-width:64px}
+#hero .line{flex-wrap:wrap}#hero .line button{flex:1 0 auto;padding-inline:10px}
+#actions{grid-template-columns:repeat(2,minmax(0,1fr))}button,article,#state,#info{overflow-wrap:anywhere}
+#results article{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:380px){#hero .line button:first-child{flex-basis:100%}#results article{grid-template-columns:minmax(0,1fr) auto}#results em,#results em:not(.passed){grid-area:1/2}#results .reading{grid-area:2/1/3/3;text-align:left}#results small{grid-row:auto}}
+</style>
+<header><h1>IZ16 <strong>Lab</strong></h1><small id="host"></small><select id="language" aria-label="Language"><option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option></select></header>
+<section id="hero"><header><div><small data-zh="设备连接">Device connection</small><div id="state" data-zh="等待连接">Not connected</div><small id="info" data-zh="请将戒指放在手机附近">Keep the ring near your phone.</small></div><div id="icon"></div></header>
+<div class="line"><button id="scan" data-zh="扫描设备">Scan</button><button id="reconnect" data-zh="重连">Reconnect</button><button id="disconnect" data-zh="断开">Disconnect</button></div><div id="discovery" role="status" aria-live="polite"></div><button id="saved" hidden></button><div id="devices"></div></section>
+<section id="recovery"><b data-zh="录音恢复">Recording recovery</b>
+<p data-zh="若录音灯不亮，请松开触摸面。恢复时戒指会重启并重连，保留数据，原触摸模式将改为长按录音。恢复期间请勿触碰戒指。">If the recording light stays off, release the touch surface. Recovery restarts and reconnects the ring, keeps your data and switches touch mode to hold-to-record. Avoid touching the ring until it reconnects.</p>
+<label><input id="allowRecovery" type="checkbox"><span data-zh="同意重启戒指并启用长按录音">Restart the ring and enable hold-to-record</span></label>
+<button class="main" id="recover" data-zh="恢复录音功能">Restore recording</button><p id="recoveryNote" role="status"></p></section>
+<section><header><b data-zh="自动检测">Automatic checks</b><small id="count" data-zh="基础 10 项">10 core checks</small></header>
+<p data-zh="首次使用请先扫描并选择戒指。读数只在本页显示，导出报告不含读数。">Scan and select your ring before the first test. Readings appear only here and are excluded from reports.</p>
+<label><input type="checkbox" id="worn"><span data-zh="已佩戴，增加心率、血氧、温度测试">I’m wearing the ring. Include heart rate, blood oxygen and temperature.</span></label>
+<div class="line"><button class="main" id="run" data-zh="一键测试">Run tests</button><button id="export" disabled data-zh="导出报告">Export report</button></div>
+<div id="bar"><div id="fill" style="width:0"></div></div><p role=status id="notice" data-zh="就绪">Ready</p><div id="results"></div></section>
+<section><b data-zh="交互测试">Manual checks</b><p data-zh="操作后核对实际效果，再标记结果。录音结束后自动保存在本机，前台自动回放一次。">Check each action before marking the result. Recordings save on this phone and play once if the app stays open.</p><label><input type="checkbox" id="consent"><span data-zh="同意本次录音并保存到本机">I agree to record and save this clip on my phone</span></label><div id="voice" role="status"></div><div id="actions"></div>
 <p id="live"></p>
-<div class="line"><button id="yes" disabled>确认通过</button><button id="no" disabled>标记失败</button></div><div id="manual"></div></section>
-<script>/*SUITE*/</script><script>/*APP*/</script></html>
+<div class="line"><button id="yes" disabled data-zh="确认通过">Mark passed</button><button id="no" disabled data-zh="标记失败">Mark failed</button></div><div id="manual"></div></section>
+<script>/*SUITE*/</script><script>/*LANGUAGE*/
+/*APP*/</script></html>

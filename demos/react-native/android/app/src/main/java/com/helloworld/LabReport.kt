@@ -11,6 +11,12 @@ class ReportPackage : ReactPackage {
 }
 class LabReport(private val ctx: ReactApplicationContext) : ReactContextBaseJavaModule(ctx) {
   override fun getName() = "LabReport"
+  @ReactMethod
+  fun language(value: String, promise: Promise) {
+    val prefs = ctx.getSharedPreferences("lab", 0)
+    if (value == "en" || value == "zh") prefs.edit().putString("language", value).apply()
+    promise.resolve(prefs.getString("language", "en"))
+  }
   private var pending:Pair<String,Promise>?=null
   init {
     ctx.addActivityEventListener(object: BaseActivityEventListener(){

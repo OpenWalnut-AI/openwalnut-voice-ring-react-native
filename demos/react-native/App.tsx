@@ -21,6 +21,11 @@ export default function App() {
   async function handle(raw:string){
     const {id,op,args}=JSON.parse(raw);
     try{
+      if(op==='demoLanguage'){
+        const value=await NativeModules.LabReport.language(args.language??'');
+        send({id,value});
+        return;
+      }
       const value=op==='export'?await NativeModules.LabReport.save(args.report):await session!.call(op,args);
       send({id,value});
     }catch{send({id,error:true});}
