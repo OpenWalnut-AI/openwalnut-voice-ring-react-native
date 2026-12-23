@@ -1,9 +1,9 @@
 import React from 'react';
 import {act, create} from 'react-test-renderer';
-import {openRing} from '@walnut/iz16-full';
+import {openRing} from '@walnut/openwalnut-voice-ring';
 import App from '../App';
 
-jest.mock('@walnut/iz16-full', () => ({openRing: jest.fn()}));
+jest.mock('@walnut/openwalnut-voice-ring', () => ({openRing: jest.fn()}));
 jest.mock('react-native-webview', () => ({WebView: 'WebView'}));
 
 test('the mounted WebView receives SDK replies and discovery events', async () => {
@@ -25,7 +25,7 @@ test('the mounted WebView receives SDK replies and discovery events', async () =
       expect.stringContaining(JSON.stringify({id: id + 1, value: {connected: false}})),
     );
   }
-  const found = {type: 'found', value: {name: 'IZ16', id: 'sample'}};
+  const found = {type: 'found', value: {name: 'OpenWalnut Voice Ring', id: 'sample'}};
   openRing.mock.calls[0][1](found);
   expect(injectJavaScript).toHaveBeenLastCalledWith(
     expect.stringContaining(JSON.stringify(found)),

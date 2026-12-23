@@ -40,7 +40,7 @@ class LabReport(private val ctx: ReactApplicationContext) : ReactContextBaseJava
         activity.startActivityForResult(Intent(Intent.ACTION_CREATE_DOCUMENT).apply{
           addCategory(Intent.CATEGORY_OPENABLE)
           type="application/json"
-          putExtra(Intent.EXTRA_TITLE,"IZ16-RN-${System.currentTimeMillis()}.json")
+          putExtra(Intent.EXTRA_TITLE,"OpenWalnutVoiceRing-RN-${System.currentTimeMillis()}.json")
         },6182)
       }catch(e:Exception){pending=null;promise.reject("SAVE",e)}
     }

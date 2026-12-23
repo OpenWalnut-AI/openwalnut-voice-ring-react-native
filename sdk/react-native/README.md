@@ -1,14 +1,14 @@
-# IZ16 Full for React Native
+# OpenWalnut Voice Ring Full for React Native
 
-This package needs the matching Android Maven repository and iOS device frameworks from IZ16 Full 0.2.0. Install the native host adapters in the native setup sections in [the API reference](../../docs/api.md) first. This package uses React Native's native-module bridge. It does not use react-native-ble-plx. Do not open the lightweight client at the same time.
+This package needs the matching Android Maven repository and iOS device frameworks from OpenWalnut Voice Ring Full 0.2.0. Install the native host adapters in the native setup sections in [the API reference](../../docs/api.md) first. This package uses React Native's native-module bridge. It does not use react-native-ble-plx. Do not open the lightweight client at the same time.
 
 1. Install the local tarball with npm. Rebuild native code after installation. Expo Go cannot load the module.
-2. On Android copy the two Java files in android/src/main/java into the host Java source tree. Add new ai.walnut.iz16rn.IZ16Package() to the app's package list. The host must be a LifecycleOwner. Forward permissions and optional shortcut keys to the current IZ16Full module. Alternatively grant BLE permissions in the host first.
-3. On iOS add ios/IZ16Full.swift and ios/IZ16Full.m to the app target containing FullRing.swift. The Swift compiler must see the React module. Add the Bluetooth usage description. Enable the legacy bridge or its compatibility layer.
+2. On Android copy the two Java files in android/src/main/java into the host Java source tree. Add new ai.walnut.owvrrn.OpenWalnutVoiceRingPackage() to the app's package list. The host must be a LifecycleOwner. Forward permissions and optional shortcut keys to the current OpenWalnutVoiceRingFull module. Alternatively grant BLE permissions in the host first.
+3. On iOS add ios/OpenWalnutVoiceRingFull.swift and ios/OpenWalnutVoiceRingFull.m to the app target containing FullRing.swift. The Swift compiler must see the React module. Add the Bluetooth usage description. Enable the legacy bridge or its compatibility layer.
 4. Register the listener before discovery. Open only one session and await close before switching accounts.
 
 ```ts
-import {openRing} from '@walnut/iz16-full';
+import {openRing} from '@walnut/openwalnut-voice-ring';
 
 const candidates = new Map<string, string>();
 const ring = await openRing(accountId, e => {

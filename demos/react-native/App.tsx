@@ -1,7 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {SafeAreaView, Text, NativeModules} from 'react-native';
 import {WebView} from 'react-native-webview';
-import {openRing, FullRing} from '@walnut/iz16-full';
+import {openRing, FullRing} from '@walnut/openwalnut-voice-ring';
 // @ts-ignore Generated from the shared local test suite.
 import html from './lab';
 const source = {html};
@@ -40,6 +40,6 @@ export default function App() {
         );
       }}
       onMessage={e=>handle(e.nativeEvent.data)} />:
-      <Text>{failed?'SDK initialization failed':'Opening IZ16…'}</Text>}
+      <Text>{failed?'SDK initialization failed':'Opening OpenWalnut Voice Ring…'}</Text>}
   </SafeAreaView>;
 }

@@ -1,4 +1,4 @@
-# IZ16 React Native demo
+# OpenWalnut Voice Ring React Native demo
 
 [Entry point](App.tsx) · [Setup](../../README.md) · [API](../../docs/api.md) · [Device checklist](../../docs/device-checklist.md)
 
@@ -12,7 +12,7 @@ Clone the entire repository. The demo uses the protected SDK under `sdk/` and th
 
 ## Android
 
-[Download the test APK](https://github.com/OpenWalnut-AI/iz16-react-native/releases/download/demo-v0.2.1/IZ16-RN.apk) from this private repository or install your local build with `adb install -r artifacts/IZ16-RN.apk`. This is a debug build for device testing. Allow Nearby devices on Android 12 or newer. Older Android versions require location access and location services.
+[Download the test APK](https://github.com/OpenWalnut-AI/openwalnut-voice-ring-react-native/releases/download/demo-v0.3.0/OpenWalnutVoiceRing-RN.apk) from this private repository or install your local build with `adb install -r artifacts/OpenWalnutVoiceRing-RN.apk`. This is a debug build for device testing. Allow Nearby devices on Android 12 or newer. Older Android versions require location access and location services.
 
 ## iPhone
 
@@ -23,7 +23,7 @@ The Android test APK bundles JavaScript. No Metro server is required. The WebVie
 ## Device check
 
 1. Disconnect the ring from other apps and phones. Keep it awake and nearby.
-2. Tap **Scan**, select your IZ16 and check the battery and firmware. Use **Reconnect** for a saved ring.
+2. Tap **Scan**, select your OpenWalnut Voice Ring and check the battery and firmware. Use **Reconnect** for a saved ring.
 3. Tap **Run tests**. Enable the wear option only while wearing the ring. An empty history can cause a skipped check.
 4. Use **Manual checks** for gestures and feedback. Recording requires separate consent. **Recording recovery** restarts the ring and changes its touch mode.
 5. Export the JSON report before leaving. It contains check results without readings or audio. Tap **Disconnect** before trying another demo.

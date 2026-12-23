@@ -53,7 +53,7 @@ function suite(host) {
       const parts=[];
       if(d.hardware)parts.push('硬件 '+d.hardware);
       if(Number.isFinite(d.interval))parts.push(d.interval===0?'定时测量关闭':'测量间隔 '+d.interval+' 秒');
-      return show(d.name||'IZ16',parts.join(' · '));
+      return show(d.name||'OpenWalnut Voice Ring',parts.join(' · '));
     }],
     ['历史同步','history',async () => {
       const history=valid(await call('syncHistory'),Array.isArray);

@@ -14,12 +14,12 @@ case "$target" in
     node_modules/.bin/jest --runInBand --watchman=false __tests__/bridge.test.js ;;
   rn-android|rn-ios)
     cd demos/react-native
-    if [[ ! -d node_modules/@walnut/iz16-full ]]; then npm ci --no-audit --no-fund; fi
+    if [[ ! -d node_modules/@walnut/openwalnut-voice-ring ]]; then npm ci --no-audit --no-fund; fi
     node_modules/.bin/tsc --noEmit
     if [[ $target == rn-android ]]; then
       cd android
       ./gradlew :app:assembleDebug --max-workers=4
-      cp app/build/outputs/apk/debug/app-debug.apk "$LAB/artifacts/IZ16-RN.apk"
+      cp app/build/outputs/apk/debug/app-debug.apk "$LAB/artifacts/OpenWalnutVoiceRing-RN.apk"
     else
       cd ios
       pod install

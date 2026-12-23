@@ -45,7 +45,7 @@ RCT_EXPORT_METHOD(language:(NSString *)value resolver:(RCTPromiseResolveBlock)re
 }
 RCT_EXPORT_METHOD(save:(NSString *)report resolver:(RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject) {
  dispatch_async(dispatch_get_main_queue(), ^{
-   NSURL *file = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[NSString stringWithFormat:@"IZ16-RN-%@.json",NSUUID.UUID.UUIDString]]];
+   NSURL *file = [NSURL fileURLWithPath:[NSTemporaryDirectory() stringByAppendingPathComponent:[NSString stringWithFormat:@"OpenWalnutVoiceRing-RN-%@.json",NSUUID.UUID.UUIDString]]];
    NSError *error=nil;
    if (![report writeToURL:file atomically:YES encoding:NSUTF8StringEncoding error:&error]) { reject(@"SAVE",@"Save failed",error);return; }
    UIViewController *root=RCTPresentedViewController();

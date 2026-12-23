@@ -15,7 +15,7 @@ function endVoice(id){
   fakeState.recording=false;
   audioState();audioState();
 }
-const fakeState={connected:false,steps:21,battery:87,firmware:'secret_version',details:{name:"IZ16",hardware:"HW-02",interval:300}};
+const fakeState={connected:false,steps:21,battery:87,firmware:'secret_version',details:{name:"OpenWalnut Voice Ring",hardware:"HW-02",interval:300}};
 window.ReactNativeWebView={postMessage(raw){
 if(document.readyState!=='complete')return;
 const {id,op,args}=JSON.parse(raw);
@@ -30,7 +30,7 @@ if(op==='prepare' && ++attempts===1){
 }
 if(op==='scan'){
   if(attempts>2){
-    for(let i=0;i<2;i++)window.receive({type:'found',value:{id:'test-device',name:'IZ16',rssi:-50}});
+    for(let i=0;i<2;i++)window.receive({type:'found',value:{id:'test-device',name:'OpenWalnut Voice Ring',rssi:-50}});
   }
   window.receive({type:'scanStopped'});
 }

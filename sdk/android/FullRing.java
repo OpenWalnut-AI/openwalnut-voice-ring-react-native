@@ -1,4 +1,4 @@
-package ai.walnut.iz16;
+package ai.walnut.owvr;
 
 import android.app.Activity;
 import android.os.Handler;
@@ -15,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.json.JSONObject;
 
-/** Main-thread client for the full IZ16 runtime. One instance per foreground host. */
+/** Main-thread client for the full OpenWalnutVoiceRing runtime. One instance per foreground host. */
 public final class FullRing implements ExclusiveAppComponent<Activity>, LifecycleEventObserver {
     public interface Reply { void complete(String error, String json); }
     public interface Events { void onEvent(String json); }
@@ -35,7 +35,7 @@ public final class FullRing implements ExclusiveAppComponent<Activity>, Lifecycl
         lifecycle = ((LifecycleOwner) activity).getLifecycle();
         engine = new FlutterEngine(activity.getApplicationContext());
         engine.getActivityControlSurface().attachToActivity(this, lifecycle);
-        channel = new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "ai.walnut.iz16/full/v1");
+        channel = new MethodChannel(engine.getDartExecutor().getBinaryMessenger(), "ai.walnut.owvr/full/v1");
         Pending start = new Pending(opened);
         channel.setMethodCallHandler((call, result) -> {
             result.success(null);
@@ -91,7 +91,7 @@ public final class FullRing implements ExclusiveAppComponent<Activity>, Lifecycl
 
     public boolean handleKey(KeyEvent event) {
         if (!ready || closing) return false;
-        Iz16Plugin plugin = (Iz16Plugin) engine.getPlugins().get(Iz16Plugin.class);
+        OpenWalnutVoiceRingPlugin plugin = (OpenWalnutVoiceRingPlugin) engine.getPlugins().get(OpenWalnutVoiceRingPlugin.class);
         return plugin != null && plugin.handleKey(event);
     }
 

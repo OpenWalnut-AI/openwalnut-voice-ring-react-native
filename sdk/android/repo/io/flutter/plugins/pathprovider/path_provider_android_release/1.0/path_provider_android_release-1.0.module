@@ -111,11 +111,11 @@
         {
           "name": "path_provider_android_release-1.0-javadoc.jar",
           "url": "path_provider_android_release-1.0-javadoc.jar",
-          "size": 294213,
-          "sha512": "a2f899778f0dd05b1cbe4e9ab2d7b34d1e283ebf6c1c50d1d944b9aaa322edbcee99e599ce70e5d7c9fc07fd6446b5b7d72374c7e264b37c1ed789e6aabcaf64",
-          "sha256": "bc00acdb135876ed8359fd6f92307ffc2f2531d7c80bf1cc72158637016cd853",
-          "sha1": "a6ba9feb95714a0d6d0f8637c40dced2a8458d30",
-          "md5": "f53c9299569bf88bf654746fc341293a"
+          "size": 294226,
+          "sha512": "b2d3b57bfa55513d22abb94b27669114e4a3321a93576e68e7a7124011f9df143aac34a8d502bf8bfe77c7c777b1b3306fd571a3852d1a521d227113c034a726",
+          "sha256": "1f1f8a1b66359a394185d913f484931e62669bb7dbbc6b2135c4cedef3a302d6",
+          "sha1": "4495f8c67ef7ba2625c053fd0124f22647f055a6",
+          "md5": "fcf9e309c84a1e7f183c0fc5b4564b28"
         }
       ]
     }

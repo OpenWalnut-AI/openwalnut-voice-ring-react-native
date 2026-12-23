@@ -10,9 +10,9 @@ function call(op,args={}){
     const timer=setTimeout(()=>{requests.delete(id);reject(Error('TIMEOUT'))},op==='syncHistory'||op==='sleep'?95000:45000);
     requests.set(id,(error,data)=>{clearTimeout(timer);error?reject(Error('SDK_ERROR')):resolve(data)});
     const raw=JSON.stringify({id,op,args});
-    if(window.IZ16)window.IZ16.postMessage(raw);
+    if(window.OpenWalnutVoiceRing)window.OpenWalnutVoiceRing.postMessage(raw);
     else if(window.ReactNativeWebView)window.ReactNativeWebView.postMessage(raw);
-    else window.webkit.messageHandlers.IZ16.postMessage(raw);
+    else window.webkit.messageHandlers.OpenWalnutVoiceRing.postMessage(raw);
   });
 }
 function event(type,accept,ms){
@@ -124,9 +124,9 @@ function status(s){
   connected=s.connected;
   savedId=s.savedId||null;
   $('saved').hidden=connected||!savedId;
-  setLabel($('saved'),savedId?'已保存 · IZ16 · '+savedId.slice(-4)+' · 点此连接':'');
+  setLabel($('saved'),savedId?'已保存 · OpenWalnut Voice Ring · '+savedId.slice(-4)+' · 点此连接':'');
 
-  setLabel($('state'),connected?'IZ16 已连接':s.savedId?'已保存 · 未连接':'等待连接');
+  setLabel($('state'),connected?'OpenWalnut Voice Ring 已连接':s.savedId?'已保存 · 未连接':'等待连接');
   setLabel($('info'),connected?'电量 '+(s.battery>100?'充电中':(s.battery??'—')+'%')+' · 固件 '+(s.firmware||'—'):'请将戒指放在手机附近');
   if(connected){scanning=false;discovery('');clearDevices()}
   if(!connected){lastCheck=null;waiter?.done(null,'DISCONNECTED');liveMode=null;}
@@ -142,7 +142,7 @@ window.receive=m=>{
     if(connected||busy&&!scanning||devices.has(v.id))return;
     if(savedId===v.id){discovery('发现已保存的戒指，请点下方设备连接。');return}
     const b=document.createElement('button');
-    const deviceName=document.createTextNode(v.name||'IZ16');
+    const deviceName=document.createTextNode(v.name||'OpenWalnut Voice Ring');
     const signal=document.createElement('span');
     b.append(deviceName,signal);
     setLabel(signal,(v.rssi==null?' · 系统已连接':' · '+v.rssi+' dBm')+' · '+v.id.slice(-4));
@@ -156,7 +156,7 @@ window.receive=m=>{
   }
   if(type==='scanStopped'&&scanning){
     scanning=false;
-    if(!devices.size)discovery(savedId?'未发现其他戒指。点击已保存的戒指即可重连。':'未发现 IZ16。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
+    if(!devices.size)discovery(savedId?'未发现其他戒指。点击已保存的戒指即可重连。':'未发现 OpenWalnut Voice Ring。请唤醒戒指并靠近手机，断开其他应用或手机的连接后重试。已添加过可直接点重连。');
   }
   if(type==='touch')setLabel($('live'),'触摸 · '+v.label);
   if(type==='pinch')setLabel($('live'),'捏合 · '+v.kind);
@@ -268,7 +268,7 @@ $('scan').onclick=()=>action(async()=>{
   clearDevices();
   if(!await prepareDiscovery())return;
   scanning=true;
-  discovery('正在扫描附近的 IZ16，最长 15 秒…');
+  discovery('正在扫描附近的 OpenWalnut Voice Ring，最长 15 秒…');
   try{await call('scan')}
   catch{scanning=false;discovery('无法开始扫描，请检查蓝牙后重试。')}
 });
@@ -332,4 +332,4 @@ for(const id of ['yes','no'])$(id).onclick=()=>{
 };
 // The native host requests the initial snapshot after the WebView finishes loading.
 locks();
-if (window.IZ16) action(async()=>{status(await call('state'));notice('就绪')});
+if (window.OpenWalnutVoiceRing) action(async()=>{status(await call('state'));notice('就绪')});

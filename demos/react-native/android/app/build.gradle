@@ -103,7 +103,7 @@ dependencies {
         implementation jscFlavor
     }
 }
-android.sourceSets.main.java.srcDirs += ["$rootDir/../../../sdk/android", "$rootDir/../node_modules/@walnut/iz16-full/android/src/main/java"]
+android.sourceSets.main.java.srcDirs += ["$rootDir/../../../sdk/android", "$rootDir/../node_modules/@walnut/openwalnut-voice-ring/android/src/main/java"]
 dependencies {
-    implementation 'ai.walnut.iz16_runtime:flutter_release:1.0'
+    implementation 'ai.walnut.owvr_runtime:flutter_release:1.0'
 }

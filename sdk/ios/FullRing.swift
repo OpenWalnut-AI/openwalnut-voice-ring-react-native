@@ -7,7 +7,7 @@ import FlutterPluginRegistrant
 /// A main-thread headless session. Retain until close completes.
 public final class FullRing {
     public typealias Reply = (String?, String?) -> Void
-    private let engine = FlutterEngine(name: "ai.walnut.iz16", project: nil, allowHeadlessExecution: true)
+    private let engine = FlutterEngine(name: "ai.walnut.owvr", project: nil, allowHeadlessExecution: true)
     private let channel: FlutterMethodChannel
     private var observers = [NSObjectProtocol]()
     private var pending = [UUID: Reply]()
@@ -18,7 +18,7 @@ public final class FullRing {
 
     public init(account: String, events: @escaping (String) -> Void, opened: @escaping Reply) {
         precondition(Thread.isMainThread)
-        channel = FlutterMethodChannel(name: "ai.walnut.iz16/full/v1", binaryMessenger: engine.binaryMessenger)
+        channel = FlutterMethodChannel(name: "ai.walnut.owvr/full/v1", binaryMessenger: engine.binaryMessenger)
         let start = UUID()
         pending[start] = opened
         guard engine.run() else { destroy("Engine failed"); return }

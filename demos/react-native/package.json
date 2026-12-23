@@ -13,7 +13,7 @@
     "react": "18.3.1",
     "react-native": "0.76.9",
     "react-native-webview": "13.13.5",
-    "@walnut/iz16-full": "file:../../sdk/react-native/walnut-iz16-full-0.2.0.tgz"
+    "@walnut/openwalnut-voice-ring": "file:../../sdk/react-native/walnut-openwalnut-voice-ring-0.2.0.tgz"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

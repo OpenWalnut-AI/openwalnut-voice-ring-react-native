@@ -1,0 +1,144 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "android_generated",
+    "module": "openwalnut_voice_ring_release",
+    "version": "1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-a5cb96369ef86c7e85abf5d662a1ca5d89775053"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "openwalnut_voice_ring_release-1.0.aar",
+          "url": "openwalnut_voice_ring_release-1.0.aar",
+          "size": 12966,
+          "sha512": "bdc278a2e0bb706085f60f0dd322a328391282e5feeb7ef4b7e2b1b164dbfa97392e2a991b4a0ebe7d19cee7c6b797d2ab88b2633a954de79b3dba766d6127c1",
+          "sha256": "9e4d3dd658335ed1fe3bef923996bf4ce13d23718e78f762441e02edf89b5d3e",
+          "sha1": "4fe3da9a4ca8e6740aba80a842809162e68dc9fd",
+          "md5": "fa9808ae09a803121eae5eb1f67db81a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-a5cb96369ef86c7e85abf5d662a1ca5d89775053"
+          }
+        },
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.13.1"
+          }
+        },
+        {
+          "group": "dev.fluttercommunity.plus.device_info",
+          "module": "device_info_plus_release",
+          "version": {
+            "requires": "1.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.20"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "openwalnut_voice_ring_release-1.0.aar",
+          "url": "openwalnut_voice_ring_release-1.0.aar",
+          "size": 12966,
+          "sha512": "bdc278a2e0bb706085f60f0dd322a328391282e5feeb7ef4b7e2b1b164dbfa97392e2a991b4a0ebe7d19cee7c6b797d2ab88b2633a954de79b3dba766d6127c1",
+          "sha256": "9e4d3dd658335ed1fe3bef923996bf4ce13d23718e78f762441e02edf89b5d3e",
+          "sha1": "4fe3da9a4ca8e6740aba80a842809162e68dc9fd",
+          "md5": "fa9808ae09a803121eae5eb1f67db81a"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "openwalnut_voice_ring_release-1.0-sources.jar",
+          "url": "openwalnut_voice_ring_release-1.0-sources.jar",
+          "size": 3555,
+          "sha512": "edf186f02409ba26f478471320c2040830ad9ef4a27f6f5996b8a9a4ad59575bf9e8b0cd84c85c93a6a1d109bd38f96f49fd811300c6e32f8e011530668be299",
+          "sha256": "f18f864441dfef471fd2bdbc2ac9567f485066184fe82b3edd50fb2d79058e71",
+          "sha1": "fd7bae5a56f8b6f149ea31aa36ebed7ded0ca935",
+          "md5": "541713b3969153e19e12cd9287adff30"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "openwalnut_voice_ring_release-1.0-javadoc.jar",
+          "url": "openwalnut_voice_ring_release-1.0-javadoc.jar",
+          "size": 262562,
+          "sha512": "40607aeb7eff96962dd2c412da5c786ae65bf82ebb10f01627613d9850523c8ba59e3be2339cf1fa0d7c131f485797e7adb281f286bdc9d113d111e461e7f85e",
+          "sha256": "65f6f9951b4bb24bd849dbee8387f714a352d3cfd537819f1147330e6a17a5ac",
+          "sha1": "3716c2d48a38c6ac1e1426a6094e4726318cec01",
+          "md5": "f10eb5d2c33c33c3260f6f48bd654650"
+        }
+      ]
+    }
+  ]
+}
