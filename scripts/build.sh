@@ -8,7 +8,10 @@ target=${1:-all}
 case "$target" in
   test)
     node --test tests/suite.test.js | tee reports/node-tests.txt
-    python3 tests/browser.py | tee reports/browser-tests.txt ;;
+    python3 tests/browser.py | tee reports/browser-tests.txt
+    cd demos/react-native
+    if [[ ! -x node_modules/.bin/jest ]]; then npm ci --no-audit --no-fund; fi
+    node_modules/.bin/jest --runInBand --watchman=false __tests__/bridge.test.js ;;
   rn-android|rn-ios)
     cd demos/react-native
     if [[ ! -d node_modules/@walnut/iz16-full ]]; then npm ci --no-audit --no-fund; fi

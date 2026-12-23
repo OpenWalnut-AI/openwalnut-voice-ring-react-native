@@ -31,7 +31,7 @@ export default function App() {
     }catch{send({id,error:true});}
   }
   return <SafeAreaView style={{flex:1}}>
-    {session?<WebView source={source} originWhitelist={['*']} allowFileAccess={false}
+    {session?<WebView ref={browser} source={source} originWhitelist={['*']} allowFileAccess={false}
       onShouldStartLoadWithRequest={r=>r.url==='about:blank'||r.url.startsWith('data:')}
       onLoadEnd={() => {
         session.call('state').then(

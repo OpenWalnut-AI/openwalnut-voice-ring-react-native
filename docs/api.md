@@ -9,6 +9,7 @@ This package needs the matching Android Maven repository and iOS device framewor
 
 1. Install the local tarball with npm. Rebuild native code after installation. Expo Go cannot load the module.
 2. On Android copy the two Java files in android/src/main/java into the host Java source tree. Add new ai.walnut.iz16rn.IZ16Package() to the app's package list. The host must be a LifecycleOwner. Forward permissions and optional shortcut keys to the current IZ16Full module. Alternatively grant BLE permissions in the host first.
+   Look up the module by its registered name with `reactContext.getNativeModule("IZ16Full") as? IZ16Full` in Kotlin. The packaged bridge has no `@ReactModule` annotation for class-based lookup. Forward permission results and key events through this instance.
 3. On iOS add ios/IZ16Full.swift and ios/IZ16Full.m to the app target containing FullRing.swift. The Swift compiler must see the React module. Add the Bluetooth usage description. Enable the legacy bridge or its compatibility layer.
 4. Register the listener before discovery. Open only one session and await close before switching accounts.
 

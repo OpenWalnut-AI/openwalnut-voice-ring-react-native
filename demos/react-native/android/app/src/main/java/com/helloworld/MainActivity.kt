@@ -6,7 +6,7 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnable
 import com.facebook.react.defaults.DefaultReactActivityDelegate
 
 class MainActivity : ReactActivity() {
-  private fun module() = (application as MainApplication).reactNativeHost.reactInstanceManager.currentReactContext?.getNativeModule(ai.walnut.iz16rn.IZ16Full::class.java)
+  private fun module() = (application as MainApplication).reactNativeHost.reactInstanceManager.currentReactContext?.getNativeModule("IZ16Full") as? ai.walnut.iz16rn.IZ16Full
   override fun onRequestPermissionsResult(code:Int, names:Array<out String>, results:IntArray) {
     super.onRequestPermissionsResult(code,names,results)
     module()?.permissions(code,names,results)
