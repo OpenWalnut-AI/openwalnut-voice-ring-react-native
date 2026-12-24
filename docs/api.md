@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring React Native API
 
+Follow the [feature guide](./features.md) for complete command and event flows.
+
 Use one session per signed-in account. The host handles authentication, permissions, recording consent and cloud storage. Keep the entire platform payload under `sdk/` together.
 
 ## Integration
@@ -27,11 +29,14 @@ await ring.scan();
 // After the user selects a discovered device
 await ring.connect(selectedId);
 const samples = await ring.syncHistory();
-await ring.startVoiceRecording(userAgreedToRecord);
-// On the user's stop action
-await ring.stopVoiceRecording();
-const clips = await ring.clips();
-if (clips.length) await ring.togglePlayback(clips[0].id);
+const previousIds = new Set((await ring.clips()).map(clip => clip.id));
+if (userAgreedToRecord) {
+  await ring.startVoiceRecording(true);
+  // On the user's stop action
+  await ring.stopVoiceRecording();
+  const newClip = (await ring.clips()).find(clip => !previousIds.has(clip.id));
+  if (newClip) await ring.togglePlayback(newClip.id);
+}
 await ring.startPinch({action:'soundCue', sensitivity:'medium'});
 // On exit
 await ring.stopPinch();
@@ -72,6 +77,37 @@ Use iOS 15+ on an arm64 iPhone. Add NSBluetoothAlwaysUsageDescription. Add FullR
 Await `ring.call(operation, options)` with a plain object. Catch rejected promises, including open and close failures. The listener receives decoded events.
 
 Wait for open before issuing commands. Serialize calls except for stopping active work. After connection loss check `state`, then reconnect or scan if no ID is saved. Never retry destructive actions automatically. Stop active streams and close the session before switching accounts.
+
+## Integration examples
+
+Install the matching SDK tarball shipped under `sdk/react-native`, integrate its native host files, and rebuild the app. If the Android module is unavailable after rebuild, check the package registration and module-name lookup documented above. On iOS, verify target membership for both native wrapper files. Use a development or release native build for the bridge.
+
+```ts
+import {openRing, type Event, type FullRing} from '@walnut/openwalnut-voice-ring';
+
+export async function openDiscovery(
+  accountId: string,
+  handleEvent: (event: Event) => void,
+): Promise<FullRing> {
+  const ring = await openRing(accountId, handleEvent);
+  try {
+    await ring.call('prepare', {request: true});
+    await ring.scan();
+    return ring;
+  } catch (error) {
+    await ring.close();
+    throw error;
+  }
+}
+
+export async function selectAndReadHistory(ring: FullRing, selectedId: string) {
+  const state = await ring.connect(selectedId);
+  if (!state.connected) throw new Error('Ring disconnected');
+  return ring.syncHistory();
+}
+```
+
+Keep the returned ring in a screen or account-level controller. Trigger connect after a user selects a `found` device. Prefer the typed helpers for discovery, history, sleep, clips and touch. Use `call` for other operations such as `measure`, `stopMeasurement` and `sport`. Use `ring.readSleepStages(Date.now() - 7 * 24 * 60 * 60 * 1000)` for the last seven days. Await `ring.close()` when the controller is torn down. The [feature guide](./features.md) explains event completion and recording consent.
 
 ## Command reference
 

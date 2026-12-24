@@ -1,5 +1,7 @@
 # OpenWalnut Voice Ring SDK for React Native
 
+[Feature guide](docs/features.md) · [Integration examples](docs/api.md#integration-examples)
+
 The demo starts in English. Use the header menu to switch between English and Simplified Chinese without disconnecting the ring or restarting tests. Each app remembers its own language. Exported check names follow the current language. IDs and status codes stay unchanged.
 
 [English API reference](docs/api.md) · [Device checklist](docs/device-checklist.md) · [Demo](demos/react-native)
